@@ -92,6 +92,13 @@
   width: 100%;
 }
 
+.ga-hero-inner--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
 /* Hero content */
 .ga-hero-content {
   max-width: 780px;
@@ -186,6 +193,369 @@
 .ga-hero-ctas svg {
   width: 16px;
   height: 16px;
+}
+
+/* ── FULL-BLEED HERO WITH BACKDROP FADE ────── */
+.ga-hero--full {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy-dark);
+}
+
+.ga-hero--full .ga-hero-bg {
+  background: transparent;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ga-hero--full .ga-hero-bg::before {
+  opacity: 0.35;
+}
+
+.ga-hero--full .ga-hero-bg::after {
+  opacity: 0.22;
+}
+
+.ga-hero--full .ga-hero-orb {
+  z-index: 2;
+  opacity: 0.45;
+}
+
+/* ── UPCOMING HERO (GOLD THEME, NO IMAGE) ───── */
+.ga-hero--upcoming {
+  background: linear-gradient(135deg, #ffdc7d 0%, #fdfaf3 50%, #ffd455 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer accent line across the top */
+.ga-hero--upcoming::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--navy-dark),
+    var(--gold),
+    rgba(201, 168, 76, 0.5),
+    var(--gold),
+    var(--navy-dark)
+  );
+  background-size: 200% auto;
+  animation: sheen 4s linear infinite;
+  z-index: 5;
+}
+
+/* Ambient warm radial highlights & grid */
+.ga-hero--upcoming .ga-hero-bg {
+  background: transparent;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ga-hero--upcoming .ga-hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 25%, rgba(201, 168, 76, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 90% 75%, rgba(26, 31, 110, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(201, 168, 76, 0.25) 0%, transparent 35%);
+  pointer-events: none;
+}
+
+.ga-hero--upcoming .ga-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 20, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 20, 74, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.ga-hero--upcoming .ga-hero-orb-1 {
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.35) 0%, transparent 70%);
+}
+
+.ga-hero--upcoming .ga-hero-orb-2 {
+  background: radial-gradient(circle, rgba(26, 31, 110, 0.08) 0%, transparent 70%);
+}
+
+/* Typography on gold background */
+.ga-hero--upcoming .ga-hero-badge {
+  background: var(--navy-dark);
+  color: #ffd455;
+  box-shadow: 0 4px 16px rgba(16, 20, 74, 0.25);
+}
+
+.ga-hero--upcoming .ga-hero-title {
+  color: var(--navy-dark);
+}
+
+.ga-hero--upcoming .ga-hero-title em {
+  color: #9c7820;
+}
+
+.ga-hero--upcoming .ga-hero-theme {
+  color: #3b405f;
+  font-weight: 500;
+}
+
+.ga-hero--upcoming .ga-hero-desc {
+  color: #2b2f4c;
+}
+
+.ga-hero--upcoming .ga-hero-meta span {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  color: var(--navy-dark);
+  padding: 8px 18px;
+  border-radius: 100px;
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.18);
+  font-weight: 600;
+}
+
+.ga-hero--upcoming .ga-hero-meta svg {
+  color: #9c7820;
+}
+
+/* Upcoming Notice Card Layout */
+.ga-hero-inner--upcoming {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.ga-upcoming-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(201, 168, 76, 0.45);
+  box-shadow: 0 20px 50px rgba(16, 20, 74, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8);
+  padding: 2.5rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ga-upcoming-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.ga-upcoming-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #9c7820;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.ga-upcoming-card-badge svg {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+}
+
+.ga-upcoming-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  line-height: 1.35;
+  margin-bottom: 0.85rem;
+}
+
+.ga-upcoming-card-desc {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.ga-upcoming-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(16, 20, 74, 0.08);
+}
+
+.ga-upcoming-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ga-upcoming-card-meta-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.ga-upcoming-card-meta-item label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.ga-upcoming-card-meta-item span {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+}
+
+@media (max-width: 1024px) {
+  .ga-hero-inner--upcoming {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* Full-bleed Photo Backdrop — centered in visible viewing area */
+.ga-hero-backdrop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 62%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ga-hero-backdrop-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 5s ease-out;
+  pointer-events: none;
+}
+
+.ga-hero-backdrop-slide--active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.ga-hero-backdrop-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Smooth Gradient Fade: melts into navy background on left, subtle vignette on edges */
+.ga-hero-backdrop-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      #10144a 0%,
+      rgba(16, 20, 74, 0.95) 12%,
+      rgba(16, 20, 74, 0.6) 28%,
+      rgba(16, 20, 74, 0.15) 48%,
+      transparent 68%
+    ),
+    linear-gradient(180deg,
+      rgba(16, 20, 74, 0.8) 0%,
+      rgba(16, 20, 74, 0.15) 18%,
+      transparent 40%,
+      transparent 70%,
+      rgba(16, 20, 74, 0.85) 90%,
+      #10144a 100%
+    ),
+    linear-gradient(270deg,
+      rgba(16, 20, 74, 0.35) 0%,
+      transparent 15%
+    );
+}
+
+.ga-hero-inner--full {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + 3.5rem) 2rem 5.5rem;
+  width: 100%;
+}
+
+.ga-hero-content--full {
+  max-width: 760px;
+}
+
+/* ── SIMPLE DOTTED CAROUSEL BUTTONS BELOW IMAGE ── */
+.ga-hero-dots {
+  position: absolute;
+  bottom: 2.25rem;
+  right: 0;
+  width: 62%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.ga-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.ga-hero-dot:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.25);
+}
+
+.ga-hero-dot--active {
+  width: 24px;
+  border-radius: 100px;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(201, 168, 76, 0.7);
 }
 
 /* Back button */
@@ -307,6 +677,44 @@
   pointer-events: none;
 }
 
+/* Gold section (Objectives / Highlights) — matching EventsPage highlight event gold */
+.ga-section--gold {
+  position: relative;
+  background: linear-gradient(135deg, #ffdc7d 0%, #fdfaf3 50%, #ffd455 100%);
+  overflow: hidden;
+}
+
+/* Top shimmer bar */
+.ga-section--gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--navy-dark),
+    var(--gold),
+    rgba(201, 168, 76, 0.5),
+    var(--gold),
+    var(--navy-dark)
+  );
+  background-size: 200% auto;
+  animation: sheen 4s linear infinite;
+  z-index: 2;
+}
+
+.ga-section--gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 8% 15%, rgba(201, 168, 76, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 92% 85%, rgba(26, 31, 110, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(201, 168, 76, 0.15) 0%, transparent 30%);
+  pointer-events: none;
+}
+
 /* Deeper navy section (speakers) — matches App.css stats-bar / navy-dark */
 .ga-section--navy {
   background: var(--navy-dark);
@@ -383,7 +791,21 @@
 .ga-overview-img-badge svg { width: 16px; height: 16px; }
 
 /* ── KEY HIGHLIGHTS ────────────────────────── */
-/* On navy background — matches event-card style */
+.ga-section--gold .section-label--navy {
+  color: var(--navy-dark);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.ga-section--gold .section-label--navy::after {
+  background: var(--navy-dark);
+  opacity: 0.6;
+}
+
+.ga-section--gold .section-title--navy {
+  color: var(--navy-dark);
+}
+
 .ga-highlights-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -395,23 +817,23 @@
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  /* Matches event-card dark styling */
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  padding: 1.4rem 1.2rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 1.5rem 1.35rem;
   border-radius: var(--radius-md);
-  transition: background 0.22s, border-color 0.22s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 24px rgba(16, 20, 74, 0.08);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
   position: relative;
   overflow: hidden;
 }
 
-/* Gold top sweep — matches event-card::before */
+/* Navy top sweep on cards */
 .ga-highlight-item::before {
   content: '';
   position: absolute;
   top: 0; left: 0;
-  width: 100%; height: 2px;
-  background: linear-gradient(90deg, var(--gold), rgba(201, 168, 76, 0.4), transparent);
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--navy-dark), var(--navy-light));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -420,36 +842,39 @@
 .ga-highlight-item:hover::before { transform: scaleX(1); }
 
 .ga-highlight-item:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.14);
-  transform: translateY(-4px);
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 16px 36px rgba(16, 20, 74, 0.14);
 }
 
 .ga-highlight-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--navy);
   flex-shrink: 0;
   margin-top: 6px;
+  box-shadow: 0 0 0 3px rgba(26, 31, 110, 0.15);
 }
 
 .ga-highlight-item strong {
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-dark);
   display: block;
   margin-bottom: 0.35rem;
   transition: color 0.22s;
 }
 
-.ga-highlight-item:hover strong { color: var(--gold-light); }
+.ga-highlight-item:hover strong {
+  color: var(--navy-mid);
+}
 
 .ga-highlight-item p {
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.85rem;
+  color: #3b405f;
   line-height: 1.6;
   margin: 0;
 }
@@ -464,15 +889,15 @@
 
 .ga-day-tab {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 14px 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
   background: white;
   cursor: pointer;
   flex: 1;
-  min-width: 160px;
+  text-align: center;
   /* Matches filter-btn transition */
   transition: border-color 0.25s,
               background 0.25s,
@@ -481,28 +906,25 @@
 }
 
 .ga-day-tab:hover {
-  transform: translateY(-2px);
   border-color: var(--navy-light);
-  box-shadow: 0 4px 14px rgba(26, 31, 110, 0.12);
 }
 
 .ga-day-tab--active {
   border-color: var(--tab-color, var(--navy));
-  background: var(--tab-color, var(--navy));
+  background: var(--tab-color, var(--navy)) !important;
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(26, 31, 110, 0.22);
 }
 
 .ga-day-tab-day {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--tab-color, var(--navy));
 }
 
-.ga-day-tab--active .ga-day-tab-day { color: rgba(255, 255, 255, 0.8); }
+.ga-day-tab--active .ga-day-tab-day { color: white; }
 
 .ga-day-tab-theme {
   font-family: var(--font-heading);
@@ -532,7 +954,7 @@
 }
 
 .ga-program-panel:focus-within,
-.ga-program-panel:hover { box-shadow: var(--shadow-lg); }
+/* .ga-program-panel:hover { box-shadow: var(--shadow-lg); } */
 
 .ga-program-header {
   display: flex;
@@ -691,6 +1113,204 @@
 }
 
 /* ── VIDEO ────────────────────────────────── */
+.ga-video-full-wrapper {
+  margin-top: 2.5rem;
+  background: var(--navy-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(16, 20, 74, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.ga-video-poster-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  overflow: hidden;
+  background: var(--navy-dark);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ga-video-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  filter: brightness(0.88);
+}
+
+.ga-video-poster-link:hover .ga-video-poster-img {
+  transform: scale(1.04);
+  filter: brightness(0.95);
+}
+
+.ga-video-poster-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(16, 20, 74, 0.25) 0%, rgba(10, 13, 54, 0.72) 100%);
+  transition: background 0.3s ease;
+  padding: 0;
+}
+
+.ga-video-poster-link:hover .ga-video-poster-overlay {
+  background: radial-gradient(circle at center, rgba(16, 20, 74, 0.15) 0%, rgba(10, 13, 54, 0.6) 100%);
+}
+
+.ga-video-play-pulse {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 !important;
+}
+
+.ga-video-play-pulse::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin-top: -48px;
+  margin-left: -48px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.4);
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.9; }
+  60%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+.ga-video-poster-link .ga-play-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #b8922e) !important;
+  color: var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  position: relative;
+  z-index: 2;
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+.ga-video-poster-link .ga-play-btn svg {
+  width: 40px;
+  height: 40px;
+  fill: #ffffff;
+  color: #ffffff;
+  margin: 0 !important;
+  display: block;
+}
+
+.ga-video-poster-link:hover .ga-play-btn {
+  transform: scale(1.12);
+  box-shadow: 0 16px 44px rgba(201, 168, 76, 0.6);
+}
+
+.ga-video-poster-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1.5rem;
+  padding: 8px 18px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.ga-video-poster-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-light);
+}
+
+.ga-video-poster-link:hover .ga-video-poster-badge {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.ga-video-full-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(10, 13, 54, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.ga-video-full-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.ga-video-full-info p {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.ga-video-fb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  white-space: nowrap;
+}
+
+.ga-video-fb-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+}
+
+.ga-video-fb-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
 .ga-video-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -736,7 +1356,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(201, 168, 76, 0.9);
+  background: none !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1091,6 +1711,29 @@
 
 /* ── RESPONSIVE ───────────────────────────── */
 @media (max-width: 1024px) {
+  .ga-hero-backdrop {
+    width: 68%;
+    right: 0;
+  }
+  .ga-hero-dots {
+    width: 68%;
+  }
+  .ga-hero-backdrop-fade {
+    background:
+      linear-gradient(90deg,
+        #10144a 0%,
+        rgba(16, 20, 74, 0.95) 15%,
+        rgba(16, 20, 74, 0.7) 35%,
+        rgba(16, 20, 74, 0.2) 58%,
+        transparent 78%
+      ),
+      linear-gradient(180deg,
+        rgba(16, 20, 74, 0.8) 0%,
+        transparent 25%,
+        rgba(16, 20, 74, 0.85) 85%,
+        #10144a 100%
+      );
+  }
   .ga-stats-inner     { grid-template-columns: repeat(2, 1fr); }
   .ga-overview-grid   { grid-template-columns: 1fr; gap: 3rem; }
   .ga-highlights-list { grid-template-columns: 1fr 1fr; }
@@ -1101,7 +1744,27 @@
 }
 
 @media (max-width: 768px) {
+  .ga-hero-backdrop {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+  .ga-hero-dots {
+    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 1.5rem;
+  }
   .ga-hero-title { font-size: 2.6rem; }
+  .ga-hero-backdrop-fade {
+    background:
+      linear-gradient(180deg,
+        rgba(16, 20, 74, 0.94) 0%,
+        rgba(16, 20, 74, 0.9) 60%,
+        rgba(16, 20, 74, 0.6) 82%,
+        rgba(16, 20, 74, 0.98) 100%
+      );
+  }
   .ga-highlights-list { grid-template-columns: 1fr; }
   .ga-speakers-grid   { grid-template-columns: 1fr 1fr; }
   .ga-day-tabs { flex-direction: column; }

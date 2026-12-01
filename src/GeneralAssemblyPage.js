@@ -1,22 +1,30 @@
 import { useState, useEffect, useRef } from "react";
 import "./GeneralAssemblyPage.css";
 import logo from "./images/logo.png";
-import ga1 from "./images/ga1.jpg";
-import ga2 from "./images/ga2.jpg";
-import ga3 from "./images/ga3.jpg";
-import ga4 from "./images/ga4.jpg";
-import ga5 from "./images/ga5.jpg";
-import ga6 from "./images/ga6.jpg";
-import ga7 from "./images/ga7.jpg";
-import ga8 from "./images/ga8.jpg";
-import ga9 from "./images/ga9.jpg";
-import ga10 from "./images/ga10.jpg";
-import ga11 from "./images/ga11.jpg";
-import ga12 from "./images/ga12.jpg";
-import sonny from "./images/sonny.png";
-import raymond from "./images/raymond.jpg";
-import joseph from "./images/joseph.jpg";
-import rhodora from "./images/rhodora.jpg";
+import ga1 from "./images/ga25/ga1.jpg";
+import ga2 from "./images/ga25/ga2.jpg";
+import ga3 from "./images/ga25/ga3.jpg";
+import ga4 from "./images/ga25/ga4.jpg";
+import ga5 from "./images/ga25/ga5.jpg";
+import ga6 from "./images/ga25/ga6.jpg";
+import ga7 from "./images/ga25/ga7.jpg";
+import ga8 from "./images/ga25/ga8.jpg";
+import ga9 from "./images/ga25/ga9.jpg";
+import ga10 from "./images/ga25/ga10.jpg";
+import ga11 from "./images/ga25/ga11.jpg";
+import ga12 from "./images/ga25/ga12.jpg";
+import ga26_1 from "./images/ga26/ga26_1.jpg";
+import ga26_2 from "./images/ga26/ga26_2.jpg";
+import ga26_3 from "./images/ga26/ga26_3.jpg";
+import ga26_4 from "./images/ga26/ga26_4.jpg";
+import ga26_5 from "./images/ga26/ga26_5.jpg";
+import ga26_6 from "./images/ga26/ga26_6.jpg";
+import ga26_7 from "./images/ga26/ga26_7.jpg";
+import ga26_8 from "./images/ga26/ga26_8.jpg";
+import ga26_9 from "./images/ga26/ga26_9.jpg";
+import ga26_10 from "./images/ga26/ga26_10.jpg";
+import ga26_11 from "./images/ga26/ga26_11.jpg";
+import ga26_12 from "./images/ga26/ga26_12.jpg";
 import Navbar from "./Navbar";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -49,9 +57,8 @@ const Icon = {
     </svg>
   ),
   Play: () => (
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <circle cx="12" cy="12" r="12" fill="rgba(255,255,255,0.15)"/>
-      <polygon points="10 8 18 12 10 16 10 8" fill="white"/>
+    <svg viewBox="0 0 24 24" fill="white" stroke="white" strokeWidth="1.5" strokeLinejoin="round">
+      <polygon points="9 6 18 12 9 18" />
     </svg>
   ),
   Facebook: () => (
@@ -111,6 +118,12 @@ const Icon = {
       <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
     </svg>
   ),
+  Camera: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </svg>
+  ),
 };
 
 const NAV_LINKS = ["Home", "About", "Member Schools", "Events", "General Assembly", "Contact"];
@@ -122,7 +135,7 @@ const PROGRAM_DAYS = [
     date: "July 29, 2025 (Tuesday)",
     theme: "Embracing the Jubilee Call",
     subTheme: "Renewal & Dialogue",
-    color: "#c9a84c",
+    color: "#1a1f6e",
     sessions: [
       { time: "7:00 – 8:00 AM",  title: "Registration",                          desc: "" },
       { time: "8:00 – 9:00 AM",  title: "Eucharistic Celebration",               desc: "Presided by Fr. Glenn William Z. Relucio, Ph.D., Regional Trustee, CEAP NCR." },
@@ -179,7 +192,7 @@ const PROGRAM_DAYS = [
     date: "July 31, 2025 (Thursday)",
     theme: "Commissioning & Sending Forth",
     subTheme: "Action & Commitment",
-    color: "#232899",
+    color: "#1a1f6e",
     sessions: [
       { time: "7:00 – 8:00 AM",  title: "Registration",                          desc: "" },
       { time: "8:00 – 8:05 AM",  title: "Opening Prayer",                        desc: "AVP" },
@@ -215,11 +228,26 @@ const GALLERY_IMAGES = [
   { src: ga11, caption: "Continuing the Mission", id: "ga11" },
 ];
 
+const GALLERY_IMAGES_2026 = [
+  { src: ga26_3, caption: "General Assembly 2026 Highlights", id: "ga26_3" },
+  { src: ga26_2, caption: "Plenary Session", id: "ga26_2" },
+  { src: ga26_1, caption: "Educators & Leaders in Mission", id: "ga26_1" },
+  { src: ga26_4, caption: "Eucharistic Celebration", id: "ga26_4" },
+  { src: ga26_5, caption: "Transforming Catholic Schools", id: "ga26_5" },
+  { src: ga26_6, caption: "Keynote & Dialogue", id: "ga26_6" },
+  { src: ga26_7, caption: "Assembly Delegation", id: "ga26_7" },
+  { src: ga26_8, caption: "Breakout & Collaboration", id: "ga26_8" },
+  { src: ga26_9, caption: "Community Fellowship", id: "ga26_9" },
+  { src: ga26_10, caption: "Academic Coordinators & Leaders", id: "ga26_10" },
+  { src: ga26_11, caption: "New Maps of Hope", id: "ga26_11" },
+  { src: ga26_12, caption: "Closing Ceremonies", id: "ga26_12" },
+];
+
 const SPEAKERS = [
-  { name: "Hon. Juan Edgardo “Sonny” M. Angara",  role: "Secretary of the Department of Education",        img: sonny },
-  { name: "Fr. Raymond Joseph L. Arre",          role: "Superintendent, Diocese of Cubao Educational System (DOCES),Chair, CEAP Superintendents Conference Vice President, MaPSA",                       img: raymond },
-  { name: "Atty. Joseph Noel M. Estrada",               role: "Sr. Managing Partner, Estrada and Aquino Law Office",                img: joseph },
-  { name: "Dr. Rhodora Angela F. Ferrer",           role: "Executive Director, PEAC",              img: rhodora },
+  { name: "Hon. Juan Edgardo “Sonny” M. Angara",  role: "Secretary of the Department of Education" },
+  { name: "Fr. Raymond Joseph L. Arre",          role: "Superintendent, Diocese of Cubao Educational System (DOCES),Chair, CEAP Superintendents Conference Vice President, MaPSA" },
+  { name: "Atty. Joseph Noel M. Estrada",               role: "Sr. Managing Partner, Estrada and Aquino Law Office" },
+  { name: "Dr. Rhodora Angela F. Ferrer",           role: "Executive Director, PEAC" },
 ];
 
 const HIGHLIGHTS = [
@@ -230,7 +258,111 @@ const HIGHLIGHTS = [
   { label: "Innovate for the Future",           desc: "Explore innovative approaches in academic leadership, student services, and digital transformation to ensure Catholic education remains relevant and impactful in the modern world." },
 ];
 
+const HIGHLIGHTS_2026 = [
+  {
+    label: "Deepen Shared Mission & Catholic Identity",
+    desc: "To deepen the shared mission and Catholic identity of CEAP NCR schools as communities of faith, especially in times of global uncertainty and crisis."
+  },
+  {
+    label: "Explore Future-Ready Approaches",
+    desc: "To explore innovative, future-ready, and crisis-responsive approaches in Catholic education."
+  },
+  {
+    label: "Strengthen Solidarity & Mission Outreach",
+    desc: "To strengthen solidarity and mission outreach through Misyon I-Skul as a concrete expression of hope."
+  },
+  {
+    label: "Form Resilient Leaders & Learners",
+    desc: "To form leaders and learners who can respond with faith, discernment, and resilience in a rapidly changing world."
+  }
+];
 
+const PROGRAM_DAYS_2026 = [
+  {
+    day: "Day 1",
+    date: "July 29, 2026 (Wednesday)",
+    theme: "Mapping Hope in Times of Global Uncertainty",
+    subTheme: "Participants: School Heads, Principals, Deans, Administrative Services, Advocacy Heads, Teachers",
+    color: "#1a1f6e",
+    sessions: [
+      { time: "7:00 AM", title: "Registration", desc: "" },
+      { time: "8:00 AM", title: "Eucharistic Celebration", desc: "Presided by Most Rev. Dennis C. Villarojo, DD — Bishop of Malolos" },
+      { time: "9:00 AM", title: "Health Break", desc: "" },
+      { time: "9:10 AM", title: "Product Presentation 1", desc: "Vibal Group, Inc." },
+      { time: "9:20 AM", title: "Product Presentation 2", desc: "PSA Helpline.ph" },
+      { time: "9:30 AM", title: "Opening Ceremonies", desc: "National Anthem · Welcome Remarks (Fr. Louie R. Coronel, O.P., EHL – Secretary General, University of Santo Tomas) · Presentation of Participants (Fr. Christmar I. Daguno, Ph.D. – Trustee-at-Large, CEAP NCR) · Perspective Setting (Fr. Kennedy A. Neral, Ph.D. – Vice-Regional Trustee, CEAP NCR)" },
+      { time: "10:00 AM", title: "CNGA2025 Recap", desc: "AVP" },
+      { time: "10:20 AM", title: "CEAP National Report", desc: "Mr. Narcy Dionisio — Executive Director, CEAP" },
+      { time: "10:40 AM", title: "CEAP NCR Report", desc: "Fr. Glenn William Z. Relucio, Ph.D. — Regional Trustee, CEAP NCR" },
+      { time: "11:00 AM", title: "Keynote Address — \"Mapping Hope in Times of Global Uncertainty: The Mission of Catholic Schools Today\"", desc: "Msgr. Gerardo O. Santos — Parish Priest, St. Andrew the Apostle Parish" },
+      { time: "12:00 NN", title: "Lunch Break", desc: "" },
+      { time: "12:10 PM", title: "Product Presentation 3", desc: "Scuola Enterprises Inc." },
+      { time: "12:30 PM", title: "Cultural Presentation", desc: "Musica Kawayan — Malate Catholic School" },
+      { time: "1:00 PM", title: "Energizer", desc: "c/o Guidance & Counselling" },
+      { time: "1:10 PM", title: "Misyon I-Skul: Catholic Schools in Mission – A CEAP NCR Map of Hope", desc: "Video Presentation · On-site seeking of Donations/Pledges" },
+      { time: "1:40 PM", title: "Plenary Session — \"Bridging Policy and Practice: Advancing Catholic Schools in the 21st Century\"", desc: "Dr. Karol Mark Yee — Executive Director, EDCOM II" },
+      { time: "3:00 PM", title: "Plenary Session — \"New Maps of Learning: Navigating the Three-Term Period and Grading System for Hope-Filled Education\"", desc: "Dr. Carmela C. Oracion — OIC - Undersecretary, Learning Systems, Department of Education" },
+      { time: "4:30 PM", title: "Plenary Session — \"Building New Maps of Hope: Reimagining General Education for the Future of Higher Education\"", desc: "Dr. Edizon A. Fermin — Vice President for Academic Affairs, National Teachers College" },
+      { time: "5:30 PM", title: "Announcement & Closing of Day 1", desc: "Master of Ceremonies: Mr. Noel C. Racho, Ph.D. — Human Resources Division Director, Miriam College" }
+    ]
+  },
+  {
+    day: "Day 2",
+    date: "July 30, 2026 (Thursday)",
+    theme: "Research-Driven Innovations & Formations in an AI World",
+    subTheme: "Participants: Presidents, Rectors, Administrators, Coordinators, Guidance, Librarians, Registrars & Leaders",
+    color: "#1a1f6e",
+    sessions: [
+      { time: "7:00 AM", title: "Registration", desc: "" },
+      { time: "8:00 AM", title: "Eucharistic Celebration", desc: "Presided by Most Rev. Ruperto C. Santos, D.D. — Bishop of Antipolo" },
+      { time: "9:00 AM", title: "Health Break", desc: "" },
+      { time: "9:10 AM", title: "Product Presentation 4", desc: "Phoenix Educational Systems Inc." },
+      { time: "9:20 AM", title: "Product Presentation 5", desc: "Johnny & Hansel Publications" },
+      { time: "9:30 AM", title: "Recap of Day 1", desc: "" },
+      { time: "9:35 AM", title: "Plenary Session — \"Beyond Information: Safeguarding the Spiritual and Human Formation of Learners in an AI World\"", desc: "Fr. Johnny Go, SJ — Dean, Gokongwei Brothers School of Education and Learning (GBSEALD)" },
+      { time: "10:40 AM", title: "Plenary Session — \"New Maps of Hope: Research-Driven Innovations in Catholic School Communities\"", desc: "Dr. Allan B. De Guzman — 2011 Metrobank Foundation Outstanding Teacher, Higher Education Category · Editor, Educational Gerontology (Routledge: Taylor & Francis, USA)" },
+      { time: "11:40 AM", title: "Product Presentation 6", desc: "Diwa Learning Systems Inc." },
+      { time: "11:50 AM", title: "Product Presentation 7", desc: "Central Books" },
+      { time: "12:00 NN", title: "Lunch Break", desc: "" },
+      { time: "12:10 PM", title: "Product Presentation 8", desc: "Phoenix Publishing House" },
+      { time: "12:30 PM", title: "Cultural Presentation", desc: "St. Scholastica’s College, Manila" },
+      { time: "1:00 PM", title: "Energizer", desc: "" },
+      { time: "1:30 PM", title: "Plenary Session — \"Sustaining Access and Mission in Times of Economic Uncertainty: A PEAC Update\"", desc: "Dr. Rhodora Angela F. Ferrer — Executive Director, PEAC" },
+      { time: "2:30 PM", title: "Open Forum & Health Break", desc: "" },
+      { time: "2:40 PM", title: "Product Presentation 9", desc: "OrangeApps" },
+      { time: "3:00 PM", title: "Concurrent Sessions", desc: "CS1 - Student Affairs: Charting New Maps of Hope: Responsible AI Integration in Student Services (Mr. Leo-Martin R. Ocampo – Asst. Prof., Institute of Religion, UST)\nCS2 - Student Leadership: Young Leaders as Builders of Hope (Mr. Carlos Rico J. Rey – Internal Affairs Deputy, Council of Organizations of the Ateneo-Manila [COA-M])\nCS3 - Registrar: Digital Transformation: Continuity and Communication for Stronger Schools (Rev. Fr. Francis B. Lucas – President & CEO, Catholic Media Network)\nCS4 - Administrative Services: Reimagining the Catholic School Ecosystem: Navigating the New Maps of Hope Through Talent, Technology, and Sustainability (Ms. Joanne Mar – HR Director, Mapúa University)" },
+      { time: "4:00 PM", title: "End of Day 2 Program", desc: "Master of Ceremonies: Mr. Noel C. Racho, Ph.D. — Human Resources Division Director, Miriam College" }
+    ]
+  },
+  {
+    day: "Day 3",
+    date: "July 31, 2026 (Friday)",
+    theme: "Moral Imperative, Leadership & Commissioning",
+    subTheme: "Participants: Presidents, Rectors, Administrators, Coordinators, Guidance, Librarians, Registrars & Leaders",
+    color: "#1a1f6e",
+    sessions: [
+      { time: "7:00 AM", title: "Registration", desc: "" },
+      { time: "8:00 AM", title: "Recap of Day 2", desc: "" },
+      { time: "8:10 AM", title: "Panel Discussion — \"Forming Leaders with Conscience: Reclaiming Catholic Education’s Moral Imperative in a Time of Social Crisis\"", desc: "Panelists: Mr. Zeke Marcus Macadat (Youth) · Ms. Andrea Gogna (Youth) · Arch. Jonathan V. Manalad (Alumni) · Atty. Almira Nenuca P. Pilar (Stakeholder) · Moderator: Mr. Noel C. Racho, Ph.D. (HR Division Director, Miriam College)" },
+      { time: "9:10 AM", title: "Open Forum", desc: "" },
+      { time: "9:15 AM", title: "Health Break", desc: "" },
+      { time: "9:30 AM", title: "Product Presentation 10", desc: "Rex Bookstore" },
+      { time: "9:40 AM", title: "CEAP President’s Message", desc: "Fr. Karel S. San Juan, SJ — President, CEAP" },
+      { time: "9:50 AM", title: "CEAP - REX Memorandum of Agreement Signing", desc: "Fr. Karel S. San Juan, SJ (President, CEAP) & Mr. Don Timothy I. Buhain (CEO, Rex Bookstore, Inc.)" },
+      { time: "10:00 AM", title: "Plenary Session — \"Leading with Faith, Leading with Vision: Catholic School Leadership for the Next Generation\"", desc: "Most Rev. Socrates B. Villegas, D.D. — Archbishop of Lingayen-Dagupan" },
+      { time: "11:00 AM", title: "Open Forum", desc: "" },
+      { time: "11:15 AM", title: "Plenary Session — \"Redefining the Jurisprudence of Catholic Education: New Maps, New Mandates, New Hope\"", desc: "Atty. Joseph Noel “Erap” Estrada — Sr. Managing Partner, Estrada Law Firm" },
+      { time: "12:15 PM", title: "Lunch Break", desc: "" },
+      { time: "12:20 PM", title: "Product Presentation 11", desc: "Quipper" },
+      { time: "12:40 PM", title: "Product Presentation 12", desc: "UBIX" },
+      { time: "1:00 PM", title: "Cultural Presentation", desc: "LIKSARI Dance Company — Manila Cathedral School" },
+      { time: "1:30 PM", title: "Concurrent Sessions", desc: "CS5 - Christian Formation: Spiritual Formation as the Heart of Hope (Mr. Santaner Tedranes Iray – Life Coach, Chief Trainer Drug Check Philippines)\nCS6 - Library: Knowledge Stewardship in the Age of AI and Crisis (Mr. Simon De Leon – Reference and Instruction Librarian, De La Salle University)\nCS7 - Guidance & Counselling: Pastoral Care in Times of Fear and Uncertainty (Fr. Rogie V. Castellano, CP, DMin, RGC, CTP – Guidance Counselor, Emmaus Center, Ateneo de Manila University)\nCS8 - Advocacy: Faith-Based Advocacy for Peace and Truth (Mr. Miguel Karlo L. Abadines – Executive Director, Simbahang Lingkod Ng Bayan)" },
+      { time: "3:00 PM", title: "Health Break", desc: "" },
+      { time: "3:30 PM", title: "Eucharistic Celebration", desc: "Presided by His Eminence Jose F. Cardinal Advincula, DD — Archbishop of Manila" },
+      { time: "4:30 PM", title: "Closing Remarks, Grand Raffle & Home Sweet Home", desc: "Master of Ceremonies: Fr. Daniel L. Estacio (Treasurer, CEAP NCR · Superintendent, Pasig Diocese Schools Systems - PaDSS)" }
+    ]
+  }
+];
 
 /* ─── LIGHTBOX ───────────────────────────── */
 function Lightbox({ images, activeIndex, onClose, onPrev, onNext }) {
@@ -258,40 +390,61 @@ function Lightbox({ images, activeIndex, onClose, onPrev, onNext }) {
 }
 
 const YEAR_DATA = {
-  2026: {
-    heroBadge: "Upcoming: General Assembly 2026",
+  2027: {
+    heroBadge: "Upcoming: General Assembly 2027",
     isUpcoming: true,
-    theme: "\"Transforming Catholic Schools into New Maps of Hope\"",
-    desc: "Join us for the upcoming CEAP NCR General Assembly in 2026 at the University of Santo Tomas as we explore ways to transform Catholic schools into new maps of hope.",
-    dateStartEnd: "July 29–31, 2026",
-    location: "Buenaventura Garcia Paredes, O.P. Building (Thomasian Alumni Center), UST",
+    theme: "\"Pilgrims of Hope, Builders of the Future\"",
+    desc: "Join us for the upcoming CEAP NCR General Assembly in 2027 as Catholic educators, leaders, and stakeholders across the National Capital Region continue our shared journey of synodality and educational transformation.",
+    dateStartEnd: "July 2027",
+    location: "Metro Manila (Venue TBA)",
     delegates: "Registration Upcoming",
-    aboutDesc1: "The upcoming CEAP NCR General Assembly 2026 will be held at the Buenaventura Garcia Paredes, O.P. Building (Thomasian Alumni Center), University of Santo Tomas in Sampaloc, Manila.",
-    aboutDesc2: "Anchored on the theme \"Transforming Catholic Schools into New Maps of Hope,\" the assembly looks forward to bringing together school heads, administrators, and Catholic educators across the National Capital Region.",
+    aboutDesc1: "The upcoming CEAP NCR General Assembly 2027 will convene Catholic educators, administrators, and stakeholders from across Metro Manila.",
+    aboutDesc2: "Stay tuned for the official dates, theme, venue announcements, and delegate registration details.",
     overviewImg: ga12,
     highlights: [
-      { label: "Transforming Catholic Schools", desc: "Exploring strategies to serve as new maps of hope for learners." },
-      { label: "Community Renewal", desc: "Strengthening the bonds of Catholic educational institutions in NCR." }
+      { label: "Synodal Journey", desc: "Continuing the mission of Catholic education in communion, faith, and hope." },
+      { label: "Educational Innovation", desc: "Equipping school leaders with future-ready tools and transformative pedagogy." }
     ],
     programDays: [
       {
         day: "Day 1",
-        date: "July 29, 2026 (Wednesday)",
-        theme: "New Maps of Hope",
-        color: "#c9a84c",
+        date: "July 2027",
+        theme: "Opening & Plenary Sessions",
+        color: "#1a1f6e",
         sessions: [
-          { time: "TBA", title: "Registration & Opening Ceremonies", desc: "Buenaventura Garcia Paredes, O.P. Building" }
+          { time: "TBA", title: "Registration & Opening Ceremonies", desc: "Venue and full schedule to be announced." }
         ]
       }
     ],
     speakers: [],
-    videoTitle: "General Assembly 2026",
+    videoTitle: "General Assembly 2027",
     videoDate: "Upcoming",
-    gallery: GALLERY_IMAGES.slice(6, 10),
-    galleryDesc: "Glimpses of past assemblies to build excitement for 2026!"
+    gallery: [],
+    galleryDesc: ""
+  },
+  2026: {
+    heroBadge: "General Assembly 2026",
+    isUpcoming: false,
+    theme: "\"CEAP NCR: Transforming Catholic Schools into New Maps of Hope\"",
+    desc: "The flagship three-day gathering of CEAP NCR member schools at the University of Santo Tomas — exploring innovative, future-ready, and crisis-responsive approaches to transform Catholic schools into new maps of hope.",
+    dateStartEnd: "July 29–31, 2026",
+    location: "Buenaventura G. Paredes, OP (BGPOP) Bldg., University of Santo Tomas, Sampaloc, Manila",
+    delegates: "School Heads, Administrators, Educators & Leaders",
+    aboutDesc1: "The CEAP NCR General Assembly 2026 at the Buenaventura G. Paredes, OP (BGPOP) Bldg., University of Santo Tomas in Sampaloc, Manila centers on transforming Catholic schools into new maps of hope in times of global uncertainty.",
+    aboutDesc2: "Anchored on the theme \"Transforming Catholic Schools into New Maps of Hope,\" the assembly brings together school heads, principals, deans, educators, and student leaders to deepen Catholic identity, explore future-ready approaches, and strengthen solidarity.",
+    overviewImg: ga26_3,
+    highlights: HIGHLIGHTS_2026,
+    programDays: PROGRAM_DAYS_2026,
+    speakers: SPEAKERS,
+    videoTitle: "CEAP NCR General Assembly 2026",
+    videoDate: "July 2026",
+    videoShareUrl: "https://www.facebook.com/reel/3174468352762137",
+    gallery: GALLERY_IMAGES_2026,
+    galleryDesc: "A visual chronicle of the CEAP NCR General Assembly 2026 — Transforming Catholic Schools into New Maps of Hope at the University of Santo Tomas."
   },
   2025: {
     heroBadge: "General Assembly 2025",
+    isUpcoming: false,
     theme: "\"Living Synodality as Pilgrims of Hope\"",
     desc: "The flagship three-day gathering of CEAP NCR member schools at the University of Santo Tomas — uniting Catholic educators, administrators, and school leaders from across Metro Manila.",
     dateStartEnd: "July 29–31, 2025",
@@ -303,23 +456,31 @@ const YEAR_DATA = {
     highlights: HIGHLIGHTS,
     programDays: PROGRAM_DAYS,
     speakers: SPEAKERS,
-    videoTitle: "3-Day Highlights — CEAP NCR General Assembly 2025",
-    videoDate: "August 2025",
+    videoTitle: "CEAP NCR General Assembly 2025",
+    videoDate: "July 2025",
+    videoEmbedUrl: "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F633169446492175%2F&show_text=false&width=476&t=0",
+    videoShareUrl: "https://www.facebook.com/reel/633169446492175",
     gallery: GALLERY_IMAGES,
     galleryDesc: "A visual chronicle of the CEAP NCR General Assembly 2025 — three days of synodality, community, and hope at the University of Santo Tomas."
   }
 };
 
 /* ─── MAIN COMPONENT ─────────────────────── */
-export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, year = 2025 }) {
+export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, year = 2026 }) {
   const [scrolled, setScrolled]         = useState(false);
   const [activeDay, setActiveDay]       = useState(0);
   const [lightboxIdx, setLightboxIdx]   = useState(null);
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  
-  const currentData = YEAR_DATA[year] || YEAR_DATA[2025];
-  const [newsletterDone, setNewsletterDone]   = useState(false);
+  const [heroSlide, setHeroSlide]       = useState(0);
+  const heroTimerRef                    = useRef(null);
+  const currentData = YEAR_DATA[year] || YEAR_DATA[2026];
   const initialized = useRef(false);
+  const heroImages = currentData.gallery || [];
+
+  // Reset slide and day on year change
+  useEffect(() => {
+    setHeroSlide(0);
+    setActiveDay(0);
+  }, [year]);
 
   // Scroll detection
   useEffect(() => {
@@ -330,6 +491,16 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
 
   // Scroll to top on mount
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+
+  // Hero background photo crossfade timer (only applies to past assemblies with photos, NOT upcoming)
+  useEffect(() => {
+    if (currentData.isUpcoming || !heroImages.length) return;
+    clearInterval(heroTimerRef.current);
+    heroTimerRef.current = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % heroImages.length);
+    }, 4500);
+    return () => clearInterval(heroTimerRef.current);
+  }, [heroImages.length, currentData.isUpcoming]);
 
   // GSAP animations — performance-optimized:
   // • force3D: true (compositor-only transforms)
@@ -412,22 +583,34 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
       {/* ── NAVBAR ── */}
       <Navbar
         activeLink={activeNav || "Events"}
-        scrolled={scrolled}
+        scrolled={scrolled || currentData.isUpcoming}
         onNavigate={onNavigate}
       />
 
       {/* ── HERO ─────────────────────────────── */}
-      <section className="ga-hero">
+      <section className={`ga-hero ga-hero--full ${currentData.isUpcoming ? "ga-hero--upcoming" : ""}`}>
+        {/* Full-bleed background photo crossfade fading into the navy title area (ONLY for assemblies with photos) */}
+        {!currentData.isUpcoming && heroImages && heroImages.length > 0 && (
+          <div className="ga-hero-backdrop">
+            {heroImages.map((img, i) => (
+              <div
+                key={img.id || i}
+                className={`ga-hero-backdrop-slide ${i === heroSlide ? "ga-hero-backdrop-slide--active" : ""}`}
+              >
+                <img src={img.src} alt={img.caption || "Assembly Highlight"} loading={i === 0 ? "eager" : "lazy"} />
+              </div>
+            ))}
+            {/* Smooth gradient fade over header title area */}
+            <div className="ga-hero-backdrop-fade" />
+          </div>
+        )}
+
         <div className="ga-hero-bg" />
         <div className="ga-hero-orb ga-hero-orb-1" />
         <div className="ga-hero-orb ga-hero-orb-2" />
 
-        <div className="ga-hero-inner">
-          {/* <button className="ga-back-btn" onClick={onBack}>
-            <Icon.ArrowLeft /> Back to Events
-          </button> */}
-
-          <div className="ga-hero-content">
+        <div className={`ga-hero-inner ga-hero-inner--full ${currentData.isUpcoming ? "ga-hero-inner--upcoming" : ""}`}>
+          <div className="ga-hero-content ga-hero-content--full">
             <span className="ga-hero-badge">{currentData.heroBadge}</span>
             <h1 className="ga-hero-title">
               CEAP NCR<br /><em>General Assembly</em>
@@ -443,18 +626,27 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
               <span><Icon.MapPin /> {currentData.location}</span>
               <span><Icon.Users /> {currentData.delegates}</span>
             </div>
-            {/* <div className="ga-hero-ctas">
-              <a
-                href="https://www.facebook.com/ceapncr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                <Icon.Facebook /> Watch Highlights on Facebook
-              </a>
-            </div> */}
           </div>
+
+
         </div>
+
+        {/* Simple dotted carousel buttons below the image */}
+        {!currentData.isUpcoming && heroImages.length > 0 && (
+          <div className="ga-hero-dots" aria-label="Assembly Photos">
+            {heroImages.map((_, i) => (
+              <button
+                key={i}
+                className={`ga-hero-dot ${i === heroSlide ? "ga-hero-dot--active" : ""}`}
+                onClick={() => {
+                  clearInterval(heroTimerRef.current);
+                  setHeroSlide(i);
+                }}
+                aria-label={`Show photo ${i + 1}`}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* ── STATS ─────────────────────────────── */}
@@ -473,7 +665,7 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
       {!currentData.isUpcoming && (
         <>
           {/* ── ABOUT / OVERVIEW ─────────────────── */}
-          <section className="ga-section">
+          {/* <section className="ga-section">
             <div className="ga-section-inner">
           <div className="ga-overview-grid">
             <div>
@@ -500,13 +692,13 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* ── KEY HIGHLIGHTS ─────────────────────── */}
-      <section className="ga-section ga-section--alt">
+      {/* ── KEY HIGHLIGHTS / OBJECTIVES ──────── */}
+      <section className="ga-section ga-section--gold">
         <div className="ga-section-inner">
-          <p className="section-label section-label--light ga-reveal">Objectives of the Assembly</p>
-          <h2 className="section-title section-title--light ga-reveal">Key Highlights</h2>
+          {/* <p className="section-label section-label--navy ga-reveal"></p> */}
+          <h2 className="section-title section-title--navy ga-reveal">Objectives</h2>
           <div className="ga-highlights-list">
             {currentData.highlights.map(({ label, desc }) => (
               <div className="ga-highlight-item" key={label}>
@@ -524,11 +716,11 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
       {/* ── PROGRAM ───────────────────────────── */}
       <section className="ga-section">
         <div className="ga-section-inner">
-          <p className="section-label ga-reveal">3-Day Schedule</p>
+          {/* <p className="section-label ga-reveal">3-Day Schedule</p> */}
           <h2 className="section-title ga-reveal">Assembly Program</h2>
-          <p className="section-body ga-reveal" style={{ marginBottom: "2.5rem" }}>
+          {/* <p className="section-body ga-reveal" style={{ marginBottom: "2.5rem" }}>
             A full three-day program — from the opening Mass and keynote addresses to concurrent sessions, plenary discussions, and the commissioning and sending-forth of newly elected trustees.
-          </p>
+          </p> */}
 
           {/* Day Tabs */}
           <div className="ga-day-tabs">
@@ -540,8 +732,6 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
                 style={{ "--tab-color": d.color }}
               >
                 <span className="ga-day-tab-day">{d.day}</span>
-                <span className="ga-day-tab-theme">{d.theme}</span>
-                {d.subTheme && <span className="ga-day-tab-subtheme">{d.subTheme}</span>}
               </button>
             ))}
           </div>
@@ -585,7 +775,7 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
       </section>
 
       {/* ── SPEAKERS ──────────────────────────── */}
-      <section className="ga-section ga-section--navy">
+      {/* <section className="ga-section ga-section--navy">
         <div className="ga-section-inner">
           <p className="section-label section-label--light ga-reveal">Resource Persons</p>
           <h2 className="section-title section-title--light ga-reveal">Speakers &amp; Panelists</h2>
@@ -614,99 +804,61 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
             )}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ── VIDEO SECTION ─────────────────────── */}
       <section className="ga-section">
         <div className="ga-section-inner">
           <p className="section-label ga-reveal">Official Recap</p>
           <h2 className="section-title ga-reveal">
-            {currentData.isUpcoming ? "Highlights & Teasers" : "3-Day Highlights Video"}
+            {currentData.isUpcoming ? "Highlights & Teasers" : "Highlight Video"}
           </h2>
-          <p className="section-body ga-reveal">
-            {currentData.isUpcoming 
-              ? "We are preparing exciting coverages for the 2026 General Assembly. Stay tuned for teasers and updates!"
-              : "Watch the official three-day highlights video of the CEAP NCR General Assembly, capturing the energy, talks, and fellowship of the entire event. Available now on the CEAP NCR Facebook page."}
-          </p>
 
-          <div className="ga-video-grid">
-                {/* Main video */}
-                <div className="ga-video-main ga-reveal">
-                  <div className="ga-video-thumb">
-                    <img
-                      src={currentData.overviewImg}
-                      alt="Highlights Video"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="ga-video-overlay">
-                      <div className="ga-play-btn">
-                        <Icon.Play />
-                      </div>
-                      <div className="ga-video-info">
-                        <h3>{currentData.videoTitle}</h3>
-                        <p>{currentData.videoDate}</p>
-                      </div>
-                    </div>
+          <div className="ga-video-full-wrapper ga-reveal">
+            <a
+              href={currentData.videoShareUrl || "https://www.facebook.com/reel/3174468352762137"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ga-video-poster-link"
+              aria-label="Watch Highlights Video on Facebook"
+            >
+              <img
+                src={currentData.overviewImg || ga12}
+                alt={currentData.videoTitle}
+                className="ga-video-poster-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="ga-video-poster-overlay">
+                <div className="ga-video-play-pulse">
+                  <div className="ga-play-btn">
+                    <Icon.Play />
                   </div>
                 </div>
-
-                {/* Secondary clips */}
-                <div className="ga-video-side">
-                  {[
-                    { title: "Opening Plenary Recap",      img: ga3, dur: "12:34" },
-                    { title: "Delegates' Night Highlights", img: ga4, dur: "8:15" },
-                    { title: "Closing Mass & Declaration",  img: ga5, dur: "15:02" },
-                  ].map((v) => (
-                    <div className="ga-video-clip ga-reveal" key={v.title}>
-                      <div className="ga-video-clip-thumb">
-                        <img src={v.img} alt={v.title} loading="lazy" decoding="async" />
-                        <div className="ga-video-clip-play"><Icon.Play /></div>
-                        <span className="ga-video-clip-dur">{v.dur}</span>
-                      </div>
-                      <div className="ga-video-clip-info">
-                        <h4>{v.title}</h4>
-                        <p><Icon.Facebook /> CEAP NCR Facebook</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                {/* <div className="ga-video-poster-badge">
+                  <Icon.Facebook /> Watch Highlights
+                </div> */}
+              </div>
+            </a>
+            <div className="ga-video-full-info">
+              <div>
+                <h3>{currentData.videoTitle}</h3>
+                <p>Catholic Educational Association of the Philippines – National Capital Region</p>
+              </div>
+              <a
+                href={currentData.videoShareUrl || "https://www.facebook.com/reel/3174468352762137"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ga-video-fb-btn"
+              >
+                <Icon.Facebook /> Watch on Facebook
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── GALLERY ───────────────────────────── */}
-      <section className="ga-section ga-section--surface">
-        <div className="ga-section-inner">
-          <p className="section-label ga-reveal">Photo Documentation</p>
-          <h2 className="section-title ga-reveal">Assembly Gallery</h2>
-          <p className="section-body ga-reveal" style={{ marginBottom: "2.5rem" }}>
-            {currentData.galleryDesc}
-          </p>
 
-          <div className="ga-gallery-grid">
-            {currentData.gallery.map((img, i) => (
-                <button
-                  className={`ga-gallery-item ${i === 0 ? "ga-gallery-item--wide" : ""}`}
-                  key={img.id}
-                  onClick={() => setLightboxIdx(i)}
-                  aria-label={`View photo: ${img.caption}`}
-                >
-                  <img
-                    src={img.src}
-                    alt={img.caption}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="ga-gallery-item-overlay">
-                    <span>{img.caption}</span>
-                  </div>
-                </button>
-              ))}
-          </div>
-
-          </div>
-        </section>
       </>
     )}
 
@@ -736,7 +888,7 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
       {/* ── FOOTER ───────────────────────────── */}
       <footer>
         <div className="footer-inner">
-          <div className="footer-top" style={{ gridTemplateColumns: "1.6fr 0.75fr 1fr 1.5fr" }}>
+          <div className="footer-top" style={{ gridTemplateColumns: "2fr 1fr 1.4fr" }}>
 
             {/* Brand */}
             <div className="footer-brand">
@@ -753,9 +905,9 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
               </p>
               <div className="footer-socials">
                 {[
-                  { I: Icon.Facebook, label: "Facebook", href: "https://www.facebook.com/ceapncrPH/" },
-                  { I: Icon.Youtube,  label: "YouTube",  href: "https://www.youtube.com/@ceapncrph6072" },
-                ].map(({ I, label, href }) => (
+                  { Icon: Icon.Facebook, label: "Facebook", href: "https://www.facebook.com/ceapncrPH/" },
+                  { Icon: Icon.Youtube, label: "YouTube", href: "https://www.youtube.com/@ceapncrph6072" },
+                ].map(({ Icon: I, label, href }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label={label}>
                     <I />
                   </a>
@@ -770,8 +922,8 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
                 {NAV_LINKS.map((l) => (
                   <li key={l}>
                     <button
-                      style={{ background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left" }}
-                      className="footer-col-link-btn"
+                      className="footer-bottom-link"
+                      style={{ fontSize: "0.85rem", color: "rgba(255, 255, 255, 0.5)", padding: 0, background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
                       onClick={() => {
                         if (l === "General Assembly") return;
                         if (l === "Events") { onNavigate?.("Events"); return; }
@@ -788,44 +940,20 @@ export default function GeneralAssemblyPage({ onBack, onNavigate, activeNav, yea
             {/* Contact */}
             <div className="footer-col">
               <h5>Contact Us</h5>
-              <ul className="ga-footer-contact-list">
+              <ul className="footer-contact-list">
                 <li>
-                  <span className="ga-footer-contact-icon"><Icon.MapPin /></span>
+                  <span className="footer-contact-icon"><Icon.MapPin /></span>
                   <span>6th Flr. St. John Building 1521 Paz St.<br />Paco, Manila 1007</span>
                 </li>
                 <li>
-                  <span className="ga-footer-contact-icon"><Icon.Phone /></span>
+                  <span className="footer-contact-icon"><Icon.Phone /></span>
                   <span>(02) 8 564-3712 to 13</span>
                 </li>
                 <li>
-                  <span className="ga-footer-contact-icon"><Icon.Mail /></span>
+                  <span className="footer-contact-icon"><Icon.Mail /></span>
                   <span>info@ceapncr.org.ph</span>
                 </li>
               </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div className="footer-col">
-              <h5>Stay Updated</h5>
-              <p className="ga-footer-nl-desc">Get the latest events, programs, and announcements delivered to your inbox.</p>
-              {newsletterDone ? (
-                <p className="ga-footer-nl-thanks">✦ Thank you for subscribing!</p>
-              ) : (
-                <form
-                  className="ga-footer-nl-form"
-                  onSubmit={(e) => { e.preventDefault(); setNewsletterDone(true); setNewsletterEmail(""); }}
-                >
-                  <input
-                    type="email"
-                    placeholder="Your email address"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    required
-                    aria-label="Email for newsletter"
-                  />
-                  <button type="submit"><Icon.Send /> Subscribe</button>
-                </form>
-              )}
             </div>
 
           </div>

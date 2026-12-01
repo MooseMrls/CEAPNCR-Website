@@ -1,0 +1,925 @@
+@import './global.css';
+
+/* ═══════════════════════════════════════════
+   CEAP NCR VIRTUE SERIES PAGE — Premium
+   Harmonized with the site's navy/gold system
+═══════════════════════════════════════════ */
+
+.virtue-page {
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────
+   HERO — Asymmetric split with book showcase
+───────────────────────────────────────── */
+.vs-hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(155deg, var(--navy-dark) 0%, var(--navy) 50%, #1e2178 100%);
+  overflow: hidden;
+  padding: calc(var(--nav-height) + 3.5rem) 2rem 5rem;
+}
+
+.vs-hero__pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+.vs-hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.vs-hero__orb--1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(46,52,190,0.25) 0%, transparent 70%);
+  top: -120px;
+  right: -80px;
+  animation: floatA 26s ease-in-out infinite;
+}
+
+.vs-hero__orb--2 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  bottom: -60px;
+  left: 5%;
+  animation: floatB 32s ease-in-out infinite;
+}
+
+.vs-hero__orb--3 {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  top: 40%;
+  right: 30%;
+  animation: floatA 20s ease-in-out infinite reverse;
+}
+
+.vs-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+}
+
+/* ── Hero Copy ── */
+.vs-hero__copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.vs-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 100px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  align-self: flex-start;
+}
+
+.vs-hero__eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(201,168,76,0.6);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.vs-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.3rem;
+  letter-spacing: -0.015em;
+}
+
+.vs-hero__title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.vs-hero__sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.8;
+  max-width: 540px;
+  margin-bottom: 2.2rem;
+}
+
+/* Hero metrics strip */
+.vs-hero__metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1rem 1.8rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+  align-self: flex-start;
+}
+
+.vs-hero__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.vs-hero__metric-num {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.vs-hero__metric-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-top: 0.3rem;
+}
+
+.vs-hero__metric-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255,255,255,0.12);
+}
+
+/* ── Hero book showcase ── */
+.vs-hero__showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  width: 100%;
+  margin-top: -2rem;
+}
+
+.vs-hero__showcase-stack {
+  position: relative;
+  width: 340px;
+  height: 390px;
+  margin: 0 auto;
+}
+
+.vs-hero__showcase-book {
+  position: absolute;
+  border-radius: 4px 8px 8px 4px;
+  overflow: hidden;
+  box-shadow: -10px 14px 34px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+}
+
+.vs-hero__showcase-book img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vs-hero__showcase-book--front {
+  width: 205px;
+  height: 295px;
+  bottom: 30px;
+  left: 50%;
+  margin-left: -102.5px;
+  z-index: 3;
+}
+
+.vs-hero__showcase-book--mid {
+  width: 180px;
+  height: 260px;
+  bottom: 55px;
+  left: 15px;
+  transform: rotate(-6deg);
+  transform-origin: bottom center;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.vs-hero__showcase-book--back {
+  width: 175px;
+  height: 250px;
+  bottom: 60px;
+  right: 15px;
+  transform: rotate(6deg);
+  transform-origin: bottom center;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.vs-hero__showcase-stack:hover .vs-hero__showcase-book--front {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: -14px 22px 48px rgba(0, 0, 0, 0.6);
+}
+
+.vs-hero__showcase-stack:hover .vs-hero__showcase-book--mid {
+  transform: rotate(-10deg) translateX(-6px) translateY(-6px);
+}
+
+.vs-hero__showcase-stack:hover .vs-hero__showcase-book--back {
+  transform: rotate(10deg) translateX(6px) translateY(-6px);
+}
+
+/* Scroll indicator */
+.vs-hero__scroll {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.vs-hero__scroll span {
+  display: block;
+  width: 1.5px;
+  height: 38px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────
+   BACK BAR — reuses site-wide AboutPage style
+───────────────────────────────────────── */
+.about-back-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.about-back-bar__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s, gap 0.2s;
+  padding: 0;
+}
+
+.about-back-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.about-back-btn:hover { color: var(--gold); gap: 12px; }
+.about-back-btn:hover svg { transform: translateX(-3px); }
+
+.about-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.about-breadcrumb span:first-child { cursor: pointer; transition: color 0.2s; }
+.about-breadcrumb span:first-child:hover { color: var(--navy); }
+.about-breadcrumb svg { width: 13px; height: 13px; opacity: 0.5; }
+.about-breadcrumb__active { color: var(--navy); font-weight: 600; }
+
+/* ─────────────────────────────────────────
+   ABOUT THE INITIATIVE — Split: copy + pillar stream
+───────────────────────────────────────── */
+.vs-about-section {
+  padding: 5.5rem 2rem 4.5rem;
+  background: var(--white);
+}
+
+.vs-about-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.vs-about-copy .section-body {
+  max-width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Pillar stream — connected numbered items (like About page mission) */
+.vs-pillars-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.vs-pillar-item {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  padding: 1.4rem 1.5rem 1.4rem 0;
+  border-radius: var(--radius-md);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s;
+  position: relative;
+}
+
+.vs-pillar-item:hover {
+  transform: translateX(6px);
+  background: var(--surface);
+}
+
+.vs-pillar-item__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.vs-pillar-item__num {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.vs-pillar-item:hover .vs-pillar-item__num {
+  background: var(--navy);
+  color: var(--gold-light);
+  border-color: var(--navy);
+}
+
+.vs-pillar-item__line {
+  width: 1.5px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--border);
+  margin-top: 6px;
+}
+
+.vs-pillar-item__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(26,31,110,0.15);
+  margin-top: 2px;
+}
+
+.vs-pillar-item__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.vs-pillar-item__title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.vs-pillar-item__desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Quotation Block ── */
+.vs-quote-block {
+  margin-top: 3.5rem;
+  padding: 2.5rem 3rem;
+  background: linear-gradient(145deg, #10144a 0%, var(--navy) 100%);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,0.25);
+  box-shadow: 0 12px 40px rgba(16,20,74,0.15);
+}
+
+.vs-quote-mark {
+  position: absolute;
+  top: -0.5rem;
+  left: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.15;
+  pointer-events: none;
+  user-select: none;
+}
+
+.vs-quote-body {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.9);
+  margin: 0 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.vs-quote-cite {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─────────────────────────────────────────
+   CURRICULUM CATALOG SECTION
+───────────────────────────────────────── */
+.vs-catalog-section {
+  position: relative;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 5.5rem 2rem 6.5rem;
+  overflow: hidden;
+}
+
+.vs-catalog-bg-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.vs-catalog-header {
+  margin-bottom: 2.5rem;
+}
+
+.vs-catalog-header .section-body {
+  max-width: 620px;
+}
+
+/* Filter Row */
+.vs-filter-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.vs-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 1px 4px rgba(26,31,110,0.04);
+}
+
+.vs-filter-chip svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.6;
+}
+
+.vs-filter-chip:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+  box-shadow: 0 3px 12px rgba(26,31,110,0.08);
+}
+
+.vs-filter-chip--active {
+  background: var(--navy) !important;
+  color: var(--white) !important;
+  border-color: var(--navy) !important;
+  box-shadow: 0 4px 16px rgba(26,31,110,0.25) !important;
+}
+
+.vs-filter-chip--active svg {
+  opacity: 1;
+  color: var(--gold-light);
+}
+
+.vs-filter-chip__count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(0,0,0,0.08);
+  padding: 0.1rem 0.5rem;
+  border-radius: 100px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.vs-filter-chip--active .vs-filter-chip__count {
+  background: rgba(255,255,255,0.18);
+  color: var(--gold-light);
+}
+
+/* Category info strip */
+.vs-category-strip {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.vs-category-strip__info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.vs-category-strip__info strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.vs-category-strip__info span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* ── Books Grid ── */
+.vs-books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+  margin-bottom: 4rem;
+}
+
+.vs-book-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Book cover area */
+.vs-book-card__cover {
+  position: relative;
+  height: 270px;
+  background: linear-gradient(145deg, #10144a 0%, #171d60 50%, #1a1f6e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.vs-book-card__cover-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.vs-book-card__grade-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.vs-book-card__img {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  max-width: 165px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: -8px 10px 24px rgba(0,0,0,0.45), -2px 0 4px rgba(0,0,0,0.2);
+}
+
+/* Book info area */
+.vs-book-card__info {
+  padding: 1.4rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.vs-book-card__category {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.vs-book-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+.vs-book-card__main-title {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.9rem;
+}
+
+.vs-book-card__series {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: #8b90aa;
+  font-weight: 500;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.vs-book-card__series svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.5;
+}
+
+/* ─────────────────────────────────────────
+   INSTITUTIONAL ADOPTION — HIGHLIGHT BAND
+───────────────────────────────────────── */
+.vs-adopt-section {
+  position: relative;
+  background: linear-gradient(135deg, #fdfaf1 0%, #f8f1dc 55%, #f5ebd0 100%);
+  border-top: 1px solid rgba(201, 168, 76, 0.35);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  padding: 5.25rem 2rem;
+  overflow: hidden;
+}
+
+.vs-adopt-section__glow {
+  position: absolute;
+  top: -120px;
+  right: 8%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.vs-adopt-clean {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.vs-adopt-clean__copy {
+  max-width: 590px;
+}
+
+.vs-adopt-clean__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 100px;
+  background: rgba(201, 168, 76, 0.16);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #8f6f1e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.vs-adopt-clean__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.65);
+}
+
+.vs-adopt-clean__title {
+  margin-bottom: 1rem;
+}
+
+.vs-adopt-clean__title em {
+  font-style: italic;
+  color: #9b7822;
+}
+
+.vs-adopt-clean__desc {
+  font-size: 0.98rem;
+  color: #464b68;
+  line-height: 1.78;
+  margin: 0;
+}
+
+.vs-adopt-clean__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.15rem;
+  flex-shrink: 0;
+}
+
+.vs-adopt-clean__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.vs-adopt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 15px 32px;
+  box-shadow: 0 8px 26px rgba(184, 146, 46, 0.38);
+}
+
+.vs-adopt-btn-primary svg {
+  width: 15px;
+  height: 15px;
+}
+
+.vs-adopt-btn-secondary {
+  font-family: var(--font-body);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--navy);
+  border: 1.5px solid rgba(26, 31, 110, 0.3);
+  padding: 14px 26px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.vs-adopt-btn-secondary:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.vs-adopt-clean__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5b5f7a;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.vs-adopt-clean__meta i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .vs-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  .vs-hero__eyebrow { align-self: center; }
+  .vs-hero__sub { margin-left: auto; margin-right: auto; }
+  .vs-hero__metrics { align-self: center; }
+  .vs-hero__showcase { order: -1; }
+  .vs-hero__showcase-stack { width: 320px; height: 340px; }
+  .vs-hero__showcase-book--front { width: 180px; height: 260px; margin-left: -90px; }
+  .vs-hero__showcase-book--mid { width: 160px; height: 230px; left: 10px; }
+  .vs-hero__showcase-book--back { width: 160px; height: 230px; right: 10px; }
+
+  .vs-about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .vs-books-grid { grid-template-columns: repeat(3, 1fr); }
+  .vs-adopt-clean { flex-direction: column; align-items: flex-start; gap: 2.25rem; }
+  .vs-adopt-clean__aside { align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+  .vs-hero { min-height: auto; padding-bottom: 3.5rem; }
+  .vs-hero__metrics { flex-direction: column; gap: 0.8rem; padding: 1rem; }
+  .vs-hero__metric-divider { width: 40px; height: 1px; }
+  .vs-hero__showcase-stack { width: 280px; height: 300px; }
+  .vs-hero__showcase-book--front { width: 160px; height: 230px; margin-left: -80px; }
+  .vs-hero__showcase-book--mid { width: 140px; height: 200px; left: 5px; }
+  .vs-hero__showcase-book--back { width: 140px; height: 200px; right: 5px; }
+
+  .vs-books-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .vs-book-card__cover { height: 230px; padding: 1.2rem; }
+  .vs-book-card__img { height: 180px; max-width: 140px; }
+
+  .vs-adopt-section { padding: 4rem 1.5rem; }
+  .vs-adopt-clean__actions { flex-direction: column; width: 100%; }
+  .vs-adopt-clean__aside { width: 100%; }
+  .vs-adopt-btn-primary,
+  .vs-adopt-btn-secondary { width: 100%; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .vs-books-grid { grid-template-columns: 1fr; }
+  .vs-pillar-item { grid-template-columns: 38px 1fr; gap: 0.8rem; }
+  .vs-pillar-item__num { width: 34px; height: 34px; font-size: 0.9rem; }
+  .vs-quote-block { padding: 2rem 1.5rem; }
+  .vs-quote-body { font-size: 1.05rem; }
+}

@@ -1,22 +1,37 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import "./EventsPage.css";
 import logo from "./images/logo.png";
-import ga1 from "./images/ga1.jpg";
-import ga2 from "./images/ga2.jpg";
-import ga3 from "./images/ga3.jpg";
-import ga4 from "./images/ga4.jpg";
-import ga5 from "./images/ga5.jpg";
-import ga6 from "./images/ga6.jpg";
-import ga7 from "./images/ga7.jpg";
-import ga8 from "./images/ga8.jpg";
-import ga9 from "./images/ga9.jpg";
-import ga10 from "./images/ga10.jpg";
-import ga11 from "./images/ga11.jpg";
-import ga12 from "./images/ga12.jpg";
-import edsa from "./images/edsa.jpg";
-import shs from "./images/shs.jpg";
-import guidance from "./images/guidance.jpg";
-import cyber from "./images/cyber.jpg";
+import ga1 from "./images/ga25/ga1.jpg";
+import ga2 from "./images/ga25/ga2.jpg";
+import ga3 from "./images/ga25/ga3.jpg";
+import ga4 from "./images/ga25/ga4.jpg";
+import ga5 from "./images/ga25/ga5.jpg";
+import ga6 from "./images/ga25/ga6.jpg";
+import ga7 from "./images/ga25/ga7.jpg";
+import ga8 from "./images/ga25/ga8.jpg";
+import ga9 from "./images/ga25/ga9.jpg";
+import ga10 from "./images/ga25/ga10.jpg";
+import ga11 from "./images/ga25/ga11.jpg";
+import ga12 from "./images/ga25/ga12.jpg";
+import ga26_1 from "./images/ga26/ga26_1.jpg";
+import ga26_2 from "./images/ga26/ga26_2.jpg";
+import ga26_3 from "./images/ga26/ga26_3.jpg";
+import ga26_4 from "./images/ga26/ga26_4.jpg";
+import ga26_5 from "./images/ga26/ga26_5.jpg";
+import ga26_6 from "./images/ga26/ga26_6.jpg";
+import ga26_7 from "./images/ga26/ga26_7.jpg";
+import ga26_8 from "./images/ga26/ga26_8.jpg";
+import ga26_9 from "./images/ga26/ga26_9.jpg";
+import ga26_10 from "./images/ga26/ga26_10.jpg";
+import ga26_11 from "./images/ga26/ga26_11.jpg";
+import ga26_12 from "./images/ga26/ga26_12.jpg";
+import bida from "./images/events/bida.jpg";
+import cebu from "./images/events/cebu.jpg";
+import peac from "./images/events/peac.jpg";
+import taiwan from "./images/events/taiwan.jpg";
+import shs from "./images/events/shs.jpg";
+import guidance from "./images/events/guidance.jpg";
+import cyber from "./images/events/cyber.jpg";
 import Navbar from "./Navbar";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -67,6 +82,12 @@ const Icon = {
     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
       <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.15)" stroke="white" strokeWidth="1.5"/>
       <polygon points="10 8 16 12 10 16 10 8" fill="white"/>
+    </svg>
+  ),
+  Users: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
     </svg>
   ),
   ExternalLink: () => (
@@ -136,9 +157,24 @@ const NAV_LINKS = ["Home", "About", "Member Schools", "Events", "General Assembl
    → copy that URL and paste it here.
 ───────────────────────────────────────── */
 
-// ── GA 2025 real photos (replace with actual FB CDN URLs) ──
-// To get: go to the FB post → click each photo → right-click → copy image URL
-const GA_PHOTOS = [
+// ── GA 2026 real photos ──
+const GA26_PHOTOS = [
+  ga26_1,
+  ga26_2,
+  ga26_3,
+  ga26_4,
+  ga26_5,
+  ga26_6,
+  ga26_7,
+  ga26_8,
+  ga26_9,
+  ga26_10,
+  ga26_11,
+  ga26_12
+];
+
+// ── GA 2025 photos ──
+const GA25_PHOTOS = [
   ga12,
   ga1,
   ga2,
@@ -152,100 +188,136 @@ const GA_PHOTOS = [
   ga11
 ];
 
-// ── Other 2025 event photos ──
+// ── Other event photos ──
 const EVENT_PHOTOS = {
-  peoplePower:    edsa,
-  seminarWorkshop:"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&h=480&q=80",
-  gaHighlights:   ga9,
+  taiwan:         taiwan,
+  bida:           bida,
+  cebu:           cebu,
+  peac:           peac,
   nationalConv:   shs,
   paascu:         guidance,
   formation:      cyber,
 };
 
 /* ─────────────────────────────────────────
-   GENERAL ASSEMBLY DATA
+   GENERAL ASSEMBLY DATA (Latest: 2026)
 ───────────────────────────────────────── */
-const GENERAL_ASSEMBLY = {
+const GENERAL_ASSEMBLY_2026 = {
+  id: "ga2026",
+  date: "July 29–31, 2026",
+  title: "CEAP NCR General Assembly 2026",
+  year: "2026",
+  isHighlight: true,
+  location: "Buenaventura G. Paredes, OP (BGPOP) Bldg., UST, Manila",
+  time: "3-Day Assembly",
+  img: GA26_PHOTOS[0],
+  theme: "Transforming Catholic Schools into New Maps of Hope",
+  delegates: "School Heads, Principals, Administrators, Deans, Coordinators & Teachers",
+  desc: "The flagship three-day gathering of CEAP NCR member schools at the University of Santo Tomas — exploring innovative, future-ready, and crisis-responsive approaches to transform Catholic schools into new maps of hope.",
+  fullDesc: "The CEAP NCR General Assembly 2026 at the BGPOP Building, University of Santo Tomas in Manila centers on transforming Catholic schools into new maps of hope in times of global uncertainty. The assembly brings together school heads, principals, deans, educators, and student leaders to deepen Catholic identity, explore future-ready approaches, and strengthen solidarity across Metro Manila.",
+  fbPostUrl: "https://www.facebook.com/ceapncrPH/",
+  fbVideoUrl: "https://www.facebook.com/reel/3174468352762137",
+  photos: GA26_PHOTOS,
+};
+
+const GENERAL_ASSEMBLY_2025 = {
   id: "ga2025",
   date: "July 29–31, 2025",
   title: "CEAP NCR General Assembly 2025",
   year: "2025",
-  isHighlight: true,
+  isHighlight: false,
   location: "University of Santo Tomas, Espana, Manila",
   time: "3-Day Event",
-  img: GA_PHOTOS[0],
-  desc: "The flagship three-day gathering of CEAP NCR member schools at the University of Santo Tomas — uniting Catholic educators, administrators, and school leaders from across Metro Manila under the theme 'Living Synodality as Pilgrims of Hope.'",
-  fullDesc: "The CEAP NCR General Assembly 2025 was a landmark three-day event held at the University of Santo Tomas, bringing together school heads, administrators, and Catholic educators from across the National Capital Region. Anchored on the theme 'Living Synodality as Pilgrims of Hope,' the assembly featured opening Mass, plenary sessions with key speakers, breakout discussions, and a Spirit-filled community celebration. The 3-Day Highlights video is available on the CEAP NCR Facebook page.",
+  img: GA25_PHOTOS[0],
+  theme: "Living Synodality as Pilgrims of Hope",
+  desc: "The flagship three-day gathering of CEAP NCR member schools at the University of Santo Tomas — uniting Catholic educators under the theme 'Living Synodality as Pilgrims of Hope.'",
+  fullDesc: "The CEAP NCR General Assembly 2025 was a landmark three-day event held at the University of Santo Tomas, bringing together school heads, administrators, and Catholic educators from across the National Capital Region. Anchored on the theme 'Living Synodality as Pilgrims of Hope,' the assembly featured opening Mass, plenary sessions with key speakers, breakout discussions, and fellowship.",
   fbPostUrl: "https://www.facebook.com/ceapncrPH/posts/-highlights-ceap-ncr-general-assembly-2025-university-of-santo-tomas-july-29-202/1237441708410742/",
-  fbVideoUrl: "https://www.facebook.com/ceapncrPH/videos/-watch-the-3-day-highlights-of-the-ceap-ncr-general-assembly-2025-experience-the/633169446492175/",
-  photos: GA_PHOTOS,
+  fbVideoUrl: "https://www.facebook.com/reel/633169446492175",
+  photos: GA25_PHOTOS,
 };
 
 /* ─────────────────────────────────────────
    ALL EVENTS
 ───────────────────────────────────────── */
 const ALL_EVENTS = [
-  GENERAL_ASSEMBLY,
   {
-    id: "pp2025",
-    date: "February 25, 2025",
-    title: "People Power Revolution Commemoration",
-    year: "2025",
-    img: EVENT_PHOTOS.peoplePower,
-    location: "Member Schools Region-Wide",
-    time: "Full Day (Non-Academic)",
-    desc: "CEAP NCR strongly encouraged all member schools to observe February 25 as a non-academic day in honor of the EDSA People Power Revolution 39th anniversary.",
-    fullDesc: "CEAP NCR officially recommended that all member institutions designate February 25, 2025 as a non-academic, non-working day to commemorate the 39th anniversary of the EDSA People Power Revolution. The recommendation urged schools to use the occasion to foster patriotism and civic responsibility among young people, highlighting the enduring significance of democracy and freedom in Philippine history.",
-    fbPostUrl: "https://www.facebook.com/ceapncrPH/",
+    id: "taiwan2027",
+    date: "February 25–26, 2027",
+    title: "1st International Research Conference on Catholic Education",
+    year: "2027",
+    img: EVENT_PHOTOS.taiwan,
+    location: "Providence University, Taichung, Taiwan",
+    time: "Thursday – Friday",
+    desc: "CEAP NCR & MaPSA host the 1st International Research Conference in Taiwan: 'Research for Mission: Reimagining Catholic Education for a Changing World.'",
+    fullDesc: "CEAP NCR and MaPSA launch the Call for Papers for the 1st International Research Conference on Catholic Education, hosted at Providence University in Taichung, Taiwan on February 25–26, 2027. Anchored on the theme 'Research for Mission: Reimagining Catholic Education for a Changing World,' the landmark international conference brings together scholars, researchers, and Catholic school leaders across Asia to explore mission-driven innovation.",
+    fbPostUrl: "https://bit.ly/cnrcon2026",
+    ctaLabel: "Submit Paper",
   },
-  // {
-  //   id: "mapsa2025",
-  //   date: "March–April 2025",
-  //   title: "MaPSA CHRMD Seminar-Workshop on Inclusive Education",
-  //   tag: "Formation",
-  //   img: EVENT_PHOTOS.seminarWorkshop,
-  //   location: "Metro Manila (CEAP NCR Venues)",
-  //   time: "Multiple Sessions",
-  //   desc: "Seminar-Workshop: 'Inclusion, Mainstreaming & Accommodation: Upholding RA 11650 in Catholic Schools,' organized by MaPSA CHRMD under CEAP NCR.",
-  //   fullDesc: "Organized by the MaPSA CHRMD Commission under CEAP NCR, this seminar-workshop focused on empowering Catholic school human resource and management professionals in upholding Republic Act 11650, the Inclusive Education Act. Participants explored practical approaches to inclusion, mainstreaming, and accommodation for learners with special needs within the Catholic school context.",
-  //   fbPostUrl: "https://www.facebook.com/ceapncrPH/",
-  // },
-  // {
-  //   id: "gav2025",
-  //   date: "July 29–31, 2025",
-  //   title: "CEAP NCR General Assembly — 3-Day Highlights Video",
-  //   tag: "General Assembly",
-  //   img: EVENT_PHOTOS.gaHighlights,
-  //   location: "University of Santo Tomas, Manila",
-  //   time: "Watch on Facebook",
-  //   desc: "Watch the official 3-Day Highlights video capturing the energy, talks, and fellowship of the CEAP NCR General Assembly 2025 at UST.",
-  //   fullDesc: "CEAP NCR released the official 3-Day Highlights video of the General Assembly 2025 on their Facebook page. The video captures the full experience — from the opening Mass and keynote plenary sessions to breakout workshops and the closing program. Member schools and the broader Catholic education community are invited to view and share on the CEAP NCR Facebook page.",
-  //   fbVideoUrl: "https://www.facebook.com/ceapncrPH/videos/-watch-the-3-day-highlights-of-the-ceap-ncr-general-assembly-2025-experience-the/633169446492175/",
-  //   fbPostUrl: "https://www.facebook.com/ceapncrPH/",
-  // },
   {
-    id: "natconv2025",
-    date: "January 29",
+    id: "bidahan2026",
+    date: "November 13–14, 2026",
+    title: "BIDAHAN 2026 — Student Leadership Camp",
+    year: "2026",
+    img: EVENT_PHOTOS.bida,
+    location: "MaPSA Holistic Development Center, Silang, Cavite",
+    time: "Friday – Saturday",
+    desc: "CEAP NCR Student Leadership Committee presents BIDAHAN 2026 — #KatolikongLider: Charting Hope, Leading Change.",
+    fullDesc: "The CEAP NCR Student Leadership Committee presents BIDAHAN 2026 at the MaPSA Holistic Development Center in Silang, Cavite under the theme '#KatolikongLider: Charting Hope, Leading Change.' The camp forms and empowers student leaders from CEAP NCR member schools through spiritual discernment, transformational leadership workshops, and youth fellowship.",
+    fbPostUrl: "https://bit.ly/BIDAHAN2026",
+    ctaLabel: "Register Now",
+  },
+  {
+    id: "cebu2026",
+    date: "October 16–17, 2026",
+    title: "Collaboration Seminar-Workshop Series",
+    year: "2026",
+    img: EVENT_PHOTOS.cebu,
+    location: "University of San Carlos, Cebu City",
+    time: "7:00 AM – 5:00 PM",
+    desc: "Two-day series: 'AI and the Human Heart' (6 CPD units for LPTs & RGCs) and Educational Frontliners Seminar on Data Privacy and Wellness.",
+    fullDesc: "CEAP NCR presents the Collaboration Seminar-Workshop Series at the University of San Carlos, Cebu City. Day 1 gathers Guidance and Helping Professionals for 'AI and the Human Heart: Integrating Digital Innovation and Positive Psychology for Emotional Regulation, Resilience, and Well-Being' with 6 CPD units for LPTs and RGCs. Day 2 gathers Registrars, DPOs, HR, and frontliners for 'Protecting Information, Nurturing People: Championing Service Excellence Through Data Privacy, Wellness, and Professional Responsibility.'",
+    fbPostUrl: "https://bit.ly/cngcrcsw",
+    ctaLabel: "Register Now",
+  },
+  {
+    id: "peac2026",
+    date: "2026",
+    title: "CEAP NCR & PEAC Strategic Partnership MOA Signing",
+    year: "2026",
+    img: EVENT_PHOTOS.peac,
+    location: "Metro Manila",
+    time: "Official Partnership Signing",
+    desc: "CEAP NCR and the Private Education Assistance Committee (PEAC) solidify strategic partnership to sustain assistance and subsidies for Catholic schools.",
+    fullDesc: "CEAP NCR leadership formalized a strategic partnership with the Private Education Assistance Committee (PEAC) through an official Memorandum of Agreement signing. The collaboration strengthens support systems, educational subsidies, and quality assurance programs for member Catholic schools across the National Capital Region.",
+    fbPostUrl: "https://www.facebook.com/ceapncrPH/",
+    ctaLabel: "View Details",
+  },
+  {
+    id: "natconv2026",
+    date: "January 29, 2026",
     title: "Strengthened Senior High School Benchmarking Program",
     year: "2026",
     img: EVENT_PHOTOS.nationalConv,
     location: "Cainta Catholic College, Cainta Rizal",
-    time: "8:00 am - 5:00 pm",
+    time: "8:00 AM – 5:00 PM",
     desc: "In collaboration with Quipper Philippines, CEAP NCR invites member schools to join the Strengthened Senior High School Benchmarking Program, hosted by Cainta Catholic College.",
     fullDesc: "In collaboration with Quipper Philippines, CEAP NCR invites member schools to join the Strengthened Senior High School Benchmarking Program, hosted by Cainta Catholic College.",
     fbPostUrl: "https://www.facebook.com/ceapncrPH/",
+    ctaLabel: "View Details",
   },
   {
     id: "paascu2025",
-    date: "June 26 -27 2025",
-    title: "Guidance and Counseling Committee 2nd General Assembly.",
+    date: "June 26–27, 2025",
+    title: "Guidance and Counseling Committee 2nd General Assembly",
     year: "2025",
     img: EVENT_PHOTOS.paascu,
-    location: "Albacina Hall, Lourdes School of Mandaluyong ",
+    location: "Albacina Hall, Lourdes School of Mandaluyong",
     time: "9:00 AM – 3:00 PM",
-    desc: "The Guidance and Counseling Committee of CEAP NCR held its 2nd General Assembly on June 26-27, 2025, at Albacina Hall, Lourdes School of Mandaluyong. The event gathered guidance counselors and student formation teams from member schools for a series of workshops and discussions focused on enhancing guidance services within the Catholic education network.",
+    desc: "The Guidance and Counseling Committee of CEAP NCR held its 2nd General Assembly at Albacina Hall, Lourdes School of Mandaluyong.",
     fullDesc: "The Guidance and Counseling Committee of CEAP NCR held its 2nd General Assembly on June 26-27, 2025, at Albacina Hall, Lourdes School of Mandaluyong. The event gathered guidance counselors and student formation teams from member schools for a series of workshops and discussions focused on enhancing guidance services within the Catholic education network.",
     fbPostUrl: "https://www.facebook.com/ceapncrPH/",
+    ctaLabel: "View Details",
   },
   {
     id: "formation2025",
@@ -254,14 +326,16 @@ const ALL_EVENTS = [
     year: "2025",
     img: EVENT_PHOTOS.formation,
     location: "ESI Conference Room, Miriam College, Quezon City",
-    time: "8:00 AM - 5:00 PM",
-    desc: "The Commission on Formation and Values Education of CEAP NCR conducted a seminar-workshop on Cybersecurity and Data Privacy on June 11, 2025, at the ESI Conference Room, Miriam College, Quezon City. The session equipped school administrators, IT personnel, and formation teams with essential knowledge and strategies to safeguard digital assets and ensure compliance with data privacy regulations in the educational setting.",
+    time: "8:00 AM – 5:00 PM",
+    desc: "The Commission on Formation and Values Education of CEAP NCR conducted a seminar-workshop on Cybersecurity and Data Privacy at Miriam College.",
     fullDesc: "The Commission on Formation and Values Education of CEAP NCR conducted a seminar-workshop on Cybersecurity and Data Privacy on June 11, 2025, at the ESI Conference Room, Miriam College, Quezon City. The session equipped school administrators, IT personnel, and formation teams with essential knowledge and strategies to safeguard digital assets and ensure compliance with data privacy regulations in the educational setting.",
     fbPostUrl: "https://www.facebook.com/ceapncrPH/",
+    ctaLabel: "View Details",
   },
+  GENERAL_ASSEMBLY_2025,
 ];
 
-const EVENT_YEARS = ["All", "2026", "2025", "2024"];
+const EVENT_YEARS = ["All", "2027", "2026", "2025"];
 
 /* ─────────────────────────────────────────
    GSAP SCROLL ANIMATIONS HOOK
@@ -415,7 +489,7 @@ function Lightbox({ photos, startIndex, onClose }) {
 /* ─────────────────────────────────────────
    GA HIGHLIGHT BANNER
 ───────────────────────────────────────── */
-function GAHighlight({ ga }) {
+function GAHighlight({ ga, onNavigate, onViewGA }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxStart, setLightboxStart] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -441,7 +515,7 @@ function GAHighlight({ ga }) {
         setTimeout(() => { setPrevSlide(null); setAnimating(false); }, 600);
         return next;
       });
-    }, 3200);
+    }, 3600);
   }, [ga.photos.length]);
 
   useEffect(() => {
@@ -450,6 +524,14 @@ function GAHighlight({ ga }) {
   }, [startAuto]);
 
   const openLightbox = (i) => { setLightboxStart(i); setLightboxOpen(true); };
+
+  const handleExploreGA = () => {
+    if (onNavigate) {
+      onNavigate("General Assembly", 2026);
+    } else if (onViewGA) {
+      onViewGA(2026);
+    }
+  };
 
   return (
     <>
@@ -462,34 +544,36 @@ function GAHighlight({ ga }) {
           {/* Badge row */}
           <div className="ep-ga-badges">
             <span className="ep-ga-featured-badge">
-              <Icon.Star /> 2025 Highlight Event
+              <Icon.Star /> 2026 Flagship Event
             </span>
-            <span className="ep-ga-tag-pill">{ga.year}</span>
           </div>
 
           <div className="ep-ga-layout">
             {/* Left: text */}
             <div className="ep-ga-text ep-reveal">
-              <h2 className="ep-ga-title">CEAP NCR General Assembly 2025</h2>
-              <div className="ep-ga-meta">
-                <span><Icon.Calendar /> {ga.date}</span>
-                <span className="ep-ga-meta-sep">·</span>
-                <span><Icon.Clock /> {ga.time}</span>
-              </div>
+              <h2 className="ep-ga-title">{ga.title}</h2>
               <div className="ep-ga-location">
                 <Icon.MapPin /> {ga.location}
               </div>
               <div className="ep-ga-theme-pill">
-                Theme: <em>"Living Synodality as Pilgrims of Hope"</em>
+                Theme: <em>"{ga.theme || "Transforming Catholic Schools into New Maps of Hope"}"</em>
               </div>
               <p className="ep-ga-desc">{ga.fullDesc}</p>
+
+
               <div className="ep-ga-actions">
-                <a href={ga.fbVideoUrl} target="_blank" rel="noopener noreferrer" className="ep-btn-primary">
-                  <Icon.Play /> Watch 3-Day Highlights
-                </a>
-                {/* <a href={ga.fbPostUrl} target="_blank" rel="noopener noreferrer" className="ep-btn-ghost">
-                  <Icon.Facebook /> View on Facebook
-                </a> */}
+                <button
+                  type="button"
+                  className="ep-btn-primary"
+                  onClick={handleExploreGA}
+                >
+                  <Icon.ArrowRight /> Explore 2026 Assembly & Program
+                </button>
+                {ga.fbVideoUrl && (
+                  <a href={ga.fbVideoUrl} target="_blank" rel="noopener noreferrer" className="ep-btn-primary">
+                    <Icon.Play /> Watch Highlights
+                  </a>
+                )}
               </div>
             </div>
 
@@ -500,18 +584,23 @@ function GAHighlight({ ga }) {
                 onMouseEnter={() => clearInterval(intervalRef.current)}
                 onMouseLeave={startAuto}
               >
+                {/* Slide Counter */}
+                <div className="ep-ga-slide-counter">
+                  {activeSlide + 1} / {ga.photos.length}
+                </div>
+
                 {/* Slides */}
                 {ga.photos.map((src, i) => (
                   <button
                     key={i}
-                    className={`ep-ga-slide ${i === activeSlide ? "ep-ga-slide--active" : ""} ${i === prevSlide ? "ep-ga-slide--prev" : ""}`}
+                    className={"ep-ga-slide " + (i === activeSlide ? "ep-ga-slide--active " : "") + (i === prevSlide ? "ep-ga-slide--prev" : "")}
                     onClick={() => openLightbox(i)}
                     tabIndex={i === activeSlide ? 0 : -1}
                     aria-hidden={i !== activeSlide}
                   >
-                    <img src={src} alt={`General Assembly 2025 – slide ${i + 1}`} />
+                    <img src={src} alt={"General Assembly 2026 – photo " + (i + 1)} />
                     <div className="ep-ga-photo__overlay">
-                      <Icon.Images /> View Gallery
+                      <Icon.Images /> View Full Photo Gallery
                     </div>
                   </button>
                 ))}
@@ -529,9 +618,9 @@ function GAHighlight({ ga }) {
                   {ga.photos.map((_, i) => (
                     <button
                       key={i}
-                      className={`ep-ga-dot ${i === activeSlide ? "ep-ga-dot--active" : ""}`}
+                      className={"ep-ga-dot " + (i === activeSlide ? "ep-ga-dot--active" : "")}
                       onClick={() => { goToSlide(i); startAuto(); }}
-                      aria-label={`Go to photo ${i + 1}`}
+                      aria-label={"Go to photo " + (i + 1)}
                     />
                   ))}
                 </div>
@@ -574,7 +663,7 @@ function EventCard({ ev, index }) {
             </a>
           )}
           <a href={ev.fbPostUrl || "https://www.facebook.com/ceapncrPH/"} target="_blank" rel="noopener noreferrer" className={`ep-event-card__cta${ev.fbVideoUrl ? " ep-event-card__cta--ghost" : ""}`}>
-            <Icon.ExternalLink /> View Post
+            <Icon.ExternalLink /> {ev.ctaLabel || "View Details"}
           </a>
         </div>
       </div>
@@ -590,8 +679,7 @@ export default function EventsPage({ onBack, onViewGA, onNavigate }) {
   const [searchQuery, setSearchQuery] = useState("");
   // eslint-disable-next-line no-unused-vars
   const [activeNav, setActiveNav] = useState("Events");
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone] = useState(false);
+
 
   useScrollAnimations();
 
@@ -649,16 +737,11 @@ export default function EventsPage({ onBack, onViewGA, onNavigate }) {
             Stay informed on the latest gatherings, summits, seminars, and celebrations
             shaping Catholic education across Metro Manila.
           </p>
-          <div className="ep-hero__pills ep-reveal ep-reveal--delay-3">
-            <span>✦ General Assembly 2025</span>
-            <span>✦ Living Synodality</span>
-            <span>✦ Pilgrims of Hope</span>
-          </div>
         </div>
       </header>
 
       {/* ── GA HIGHLIGHT ─────────────────────── */}
-      <GAHighlight ga={GENERAL_ASSEMBLY} />
+      <GAHighlight ga={GENERAL_ASSEMBLY_2026} onNavigate={onNavigate} onViewGA={onViewGA} />
 
       {/* ── CONTROLS ─────────────────────────── */}
       <div className="ep-controls">
@@ -724,7 +807,7 @@ export default function EventsPage({ onBack, onViewGA, onNavigate }) {
       <footer>
         <div className="footer-inner">
 
-          <div className="footer-top" style={{ gridTemplateColumns: "1.6fr 0.75fr 1fr 1.5fr" }}>
+          <div className="footer-top" style={{ gridTemplateColumns: "2fr 1fr 1.4fr" }}>
 
             {/* Brand */}
             <div className="footer-brand">
@@ -741,10 +824,9 @@ export default function EventsPage({ onBack, onViewGA, onNavigate }) {
               </p>
               <div className="footer-socials">
                 {[
-                  { I: Icon.Facebook, label: "Facebook", href: "https://www.facebook.com/ceapncrPH/" },
-                //   { I: Icon.Linkedin, label: "LinkedIn",  href: "#" },
-                  { I: Icon.Youtube,  label: "YouTube",   href: "https://www.youtube.com/@ceapncrph6072" },
-                ].map(({ I, label, href }) => (
+                  { Icon: Icon.Facebook, label: "Facebook", href: "https://www.facebook.com/ceapncrPH/" },
+                  { Icon: Icon.Youtube, label: "YouTube", href: "https://www.youtube.com/@ceapncrph6072" },
+                ].map(({ Icon: I, label, href }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label={label}>
                     <I />
                   </a>
@@ -759,11 +841,11 @@ export default function EventsPage({ onBack, onViewGA, onNavigate }) {
                 {NAV_LINKS.map((l) => (
                   <li key={l}>
                     <button
-                      style={{ background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left" }}
-                      className="footer-col-link-btn"
+                      className="footer-bottom-link"
+                      style={{ fontSize: "0.85rem", color: "rgba(255, 255, 255, 0.5)", padding: 0, background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
                       onClick={() => {
                         if (l === "General Assembly") { onViewGA?.(); return; }
-                        onBack && onBack(l.toLowerCase().replace(/ /g, "-"));
+                        onNavigate ? onNavigate(l) : (onBack && onBack(l.toLowerCase().replace(/ /g, "-")));
                       }}
                     >
                       {l}
@@ -776,41 +858,20 @@ export default function EventsPage({ onBack, onViewGA, onNavigate }) {
             {/* Contact */}
             <div className="footer-col">
               <h5>Contact Us</h5>
-              <ul className="ep-footer-contact-list">
+              <ul className="footer-contact-list">
                 <li>
-                  <span className="ep-footer-contact-icon"><Icon.MapPin /></span>
+                  <span className="footer-contact-icon"><Icon.MapPin /></span>
                   <span>6th Flr. St. John Building 1521 Paz St.<br />Paco, Manila 1007</span>
                 </li>
                 <li>
-                  <span className="ep-footer-contact-icon"><Icon.Phone /></span>
+                  <span className="footer-contact-icon"><Icon.Phone /></span>
                   <span>(02) 8 564-3712 to 13</span>
                 </li>
                 <li>
-                  <span className="ep-footer-contact-icon"><Icon.Mail /></span>
+                  <span className="footer-contact-icon"><Icon.Mail /></span>
                   <span>info@ceapncr.org.ph</span>
                 </li>
               </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div className="footer-col">
-              <h5>Stay Updated</h5>
-              <p className="ep-footer-nl-desc">Get the latest events, programs, and announcements delivered to your inbox.</p>
-              {newsletterDone ? (
-                <p className="ep-footer-newsletter__thanks">✦ Thank you for subscribing!</p>
-              ) : (
-                <form className="ep-footer-nl-form" onSubmit={(e) => { e.preventDefault(); setNewsletterDone(true); setNewsletterEmail(""); }}>
-                  <input
-                    type="email"
-                    placeholder="Your email address"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    required
-                    aria-label="Email for newsletter"
-                  />
-                  <button type="submit"><Icon.Send /> Subscribe</button>
-                </form>
-              )}
             </div>
 
           </div>

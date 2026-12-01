@@ -312,10 +312,7 @@ const NAV_LINKS = ["Home", "About", "Events", "General Assembly", "Member School
 ───────────────────────────────────────── */
 export default function MemberSchoolsPage({ onBack, onNavigate }) {
   const [search, setSearch]         = useState("");
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone]   = useState(false);
-  const [nlLoading, setNlLoading] = useState(false);
-  const [nlError, setNlError]     = useState("");
+
   const [dioceseFilter, setDioceseFilter] = useState("Archdiocese of Manila");
   const gridRef = useRef(null);
 
@@ -383,21 +380,7 @@ export default function MemberSchoolsPage({ onBack, onNavigate }) {
 
   const hasActiveFilters = search || dioceseFilter !== "All Dioceses";
 
-  const handleNewsletter = (e) => {
-    e.preventDefault();
-    setNlError("");
-    setNlLoading(true);
-    setTimeout(() => {
-      try {
-        setNewsletterDone(true);
-        setNewsletterEmail("");
-      } catch {
-        setNlError("Something went wrong. Please try again.");
-      } finally {
-        setNlLoading(false);
-      }
-    }, 800);
-  };
+
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--off-white)", fontFamily: "var(--font-body)" }}>
@@ -420,14 +403,14 @@ export default function MemberSchoolsPage({ onBack, onNavigate }) {
             Member <em>Schools</em>
           </h1>
           <p className="ep-hero__sub ep-reveal ep-reveal--delay-2">
-            Discover the 179 Catholic educational institutions united under CEAP NCR — serving learners
+            Discover the 185 Catholic educational institutions united under CEAP NCR — serving learners
             across Metro Manila and Rizal Province in faith, excellence, and service.
           </p>
 
           {/* Stats strip */}
           <div className="ms-stats-strip ep-reveal ep-reveal--delay-3">
             {[
-              { value: "179", label: "Member Schools", icon: <Icon.GraduationCap /> },
+              { value: "185", label: "Member Schools", icon: <Icon.GraduationCap /> },
               { value: "8",   label: "Arch/Dioceses",  icon: <Icon.Building /> },
               { value: "15",  label: "Cities & Municipalities", icon: <Icon.MapPin /> },
             ].map(({ value, label, icon }) => (
@@ -619,7 +602,7 @@ export default function MemberSchoolsPage({ onBack, onNavigate }) {
       {/* ── FOOTER ───────────────────────────── */}
       <footer>
         <div className="footer-inner">
-          <div className="footer-top" style={{ gridTemplateColumns: "1.6fr 0.75fr 1fr 1.5fr" }}>
+          <div className="footer-top" style={{ gridTemplateColumns: "2fr 1fr 1.4fr" }}>
 
             {/* Brand */}
             <div className="footer-brand">
@@ -637,7 +620,7 @@ export default function MemberSchoolsPage({ onBack, onNavigate }) {
               <div className="footer-socials">
                 {[
                   { Icon: Icon.Facebook, label: "Facebook", href: "https://www.facebook.com/ceapncrPH" },
-                  { Icon: Icon.Youtube,  label: "YouTube",  href: "https://www.youtube.com/@ceapncrph6072" },
+                  { Icon: Icon.Youtube, label: "YouTube", href: "https://www.youtube.com/@ceapncrph6072" },
                 ].map(({ Icon: I, label, href }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label={label}>
                     <I />
@@ -652,7 +635,13 @@ export default function MemberSchoolsPage({ onBack, onNavigate }) {
               <ul>
                 {NAV_LINKS.map((l) => (
                   <li key={l}>
-                    <button className="footer-bottom-link" style={{ fontSize: "0.85rem" }} onClick={() => onNavigate?.(l)}>{l}</button>
+                    <button
+                      className="footer-bottom-link"
+                      style={{ fontSize: "0.85rem", color: "rgba(255, 255, 255, 0.5)", padding: 0, background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
+                      onClick={() => onNavigate?.(l)}
+                    >
+                      {l}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -675,35 +664,6 @@ export default function MemberSchoolsPage({ onBack, onNavigate }) {
                   <span>info@ceapncr.org.ph</span>
                 </li>
               </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div className="footer-col">
-              <h5>Stay Updated</h5>
-              <p className="footer-nl-desc">Get the latest events, programs, and announcements delivered to your inbox.</p>
-              {newsletterDone ? (
-                <p className="footer-nl-thanks">Thank you for subscribing!</p>
-              ) : (
-                <>
-                  <form className="footer-nl-form" onSubmit={handleNewsletter}>
-                    <input
-                      type="email"
-                      placeholder="Your email address"
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      required
-                      disabled={nlLoading}
-                      aria-label="Email for newsletter"
-                    />
-                    <button type="submit" disabled={nlLoading} style={{ opacity: nlLoading ? 0.7 : 1 }}>
-                      {nlLoading ? "…" : <><Icon.Send /> Subscribe</>}
-                    </button>
-                  </form>
-                  {nlError && (
-                    <p style={{ color: "#f4a0a0", fontSize: "0.78rem", marginTop: "0.5rem" }}>{nlError}</p>
-                  )}
-                </>
-              )}
             </div>
 
           </div>

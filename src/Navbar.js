@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import logo from "./images/logo.png";
 
-const NAV_LINKS = ["Home", "About", "Events", "General Assembly", "Member Schools"];
+const NAV_LINKS = ["Home", "About", "Events", "General Assembly", "Member Schools", "Virtue Series"];
 
 export default function Navbar({ activeLink = "Home", onNavigate, scrolled = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -9,12 +9,16 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
   const [gaDropdownOpen, setGaDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
+  // Sync the forced-scrolled prop (e.g. upcoming gold page)
   useEffect(() => {
-    // Passive listener — no main-thread blocking
-    const handleScroll = () => setIsScrolled(window.scrollY > 60);
+    setIsScrolled(scrolled || window.scrollY > 60);
+  }, [scrolled]);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(scrolled || window.scrollY > 60);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [scrolled]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -66,16 +70,16 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
                       General Assembly ▼
                     </button>
                     {gaDropdownOpen && (
-                      <ul className="navbar__dropdown-menu" style={{ position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)", background: "var(--navy, #1a1f6e)", padding: "0.5rem 0", borderRadius: "0.5rem", boxShadow: "0 8px 24px rgba(0,0,0,0.15)", zIndex: 100, minWidth: "140px", display: "flex", flexDirection: "column", gap: "0.2rem", listStyle: "none", border: "1px solid rgba(255,255,255,0.1)" }}>
-                        {[2026, 2025].map((yr) => (
+                      <ul className="navbar__dropdown-menu" style={{ position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)", background: "var(--navy, #1a1f6e)", padding: "0.5rem 0", borderRadius: "0.5rem", boxShadow: "0 8px 24px rgba(0,0,0,0.15)", zIndex: 100, minWidth: "160px", display: "flex", flexDirection: "column", gap: "0.2rem", listStyle: "none", border: "1px solid rgba(255,255,255,0.1)" }}>
+                        {[2027, 2026, 2025].map((yr) => (
                           <li key={yr}>
                             <button 
-                              style={{ width: "100%", padding: "0.6rem 1rem", background: "none", border: "none", color: "white", textAlign: "center", cursor: "pointer", transition: "background 0.2s" }}
+                              style={{ width: "100%", padding: "0.6rem 1rem", background: "none", border: "none", color: "white", textAlign: "center", cursor: "pointer", transition: "background 0.2s", whiteSpace: "nowrap", fontSize: "0.85rem" }}
                               onMouseEnter={(e) => e.target.style.background = "rgba(255,255,255,0.1)"}
                               onMouseLeave={(e) => e.target.style.background = "none"}
                               onClick={() => handleLinkClick("General Assembly", yr)}
                             >
-                              Year {yr}
+                              {yr === 2027 ? `Year ${yr} (Upcoming)` : `Year ${yr}`}
                             </button>
                           </li>
                         ))}
@@ -84,6 +88,7 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
                   </li>
                 );
               }
+
               return (
                 <li key={link}>
                   <button
@@ -123,9 +128,9 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
                 </button>
                 {gaDropdownOpen && (
                   <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.5rem", width: "100%", background: "rgba(0,0,0,0.1)", padding: "1rem 0", borderRadius: "8px" }}>
-                    {[2026, 2025].map((yr) => (
+                    {[2027, 2026, 2025].map((yr) => (
                       <button key={yr} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.7)", fontSize: "1.1rem" }} onClick={() => handleLinkClick("General Assembly", yr)}>
-                        Year {yr}
+                        {yr === 2027 ? `Year ${yr} (Upcoming)` : `Year ${yr}`}
                       </button>
                     ))}
                   </div>
@@ -133,6 +138,7 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
               </div>
             );
           }
+
           return (
             <button key={link} className="navbar__mobile-link" onClick={() => handleLinkClick(link)}>
               {link}

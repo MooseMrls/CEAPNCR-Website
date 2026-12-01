@@ -268,6 +268,68 @@
   border: 1.5px solid var(--navy);
 }
 
+.ep-ga-sub-pill {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.95rem;
+  border-radius: 100px;
+  border: 1px solid rgba(26, 31, 110, 0.18);
+  box-shadow: 0 2px 8px rgba(26, 31, 110, 0.05);
+}
+
+.ep-ga-objectives-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.ep-ga-obj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(26, 31, 110, 0.14);
+  color: var(--navy);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  box-shadow: 0 2px 8px rgba(26, 31, 110, 0.05);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.ep-ga-obj-chip:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: rgba(26, 31, 110, 0.3);
+  box-shadow: 0 4px 12px rgba(26, 31, 110, 0.12);
+}
+
+.ep-ga-slide-counter {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  background: rgba(16, 20, 74, 0.75);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.32rem 0.8rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
 .ep-ga-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -490,7 +552,9 @@
 
 .ep-ga-dot--active {
   background: white;
-  transform: scale(1.4);
+  width: 22px;
+  border-radius: 10px;
+  transform: none;
 }
 
 .ep-ga-dot:not(.ep-ga-dot--active):hover {
@@ -734,49 +798,13 @@
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.38s ease,
-              border-color 0.25s;
   position: relative;
-}
-
-/* Top accent bar that slides in */
-.ep-event-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--navy), var(--navy-light));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2;
-}
-
-.ep-event-card:hover::before {
-  transform: scaleX(1);
-}
-
-.ep-event-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(26, 31, 110, 0.12);
 }
 
 .ep-event-card--featured {
   border: 2px solid var(--gold);
   box-shadow: 0 0 0 4px var(--gold-dim), var(--shadow-md);
   grid-column: 1 / -1;
-}
-
-.ep-event-card--featured::before {
-  background: linear-gradient(90deg, var(--gold), var(--gold-light));
-}
-
-.ep-event-card--featured:hover {
-  box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.22), 0 24px 60px rgba(26, 31, 110, 0.2);
 }
 
 .ep-event-card--featured .ep-event-card__body {
@@ -807,27 +835,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   display: block;
-}
-
-.ep-event-card:hover .ep-event-card__img-wrap img {
-  transform: scale(1.06);
-}
-
-/* Image overlay gradient on hover */
-.ep-event-card__img-wrap::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(16, 20, 74, 0.35), transparent 50%);
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
-
-.ep-event-card:hover .ep-event-card__img-wrap::after {
-  opacity: 1;
 }
 
 .ep-event-card__tag {
@@ -846,9 +854,7 @@
   z-index: 2;
 }
 
-.ep-event-card:hover .ep-event-card__tag {
-  transform: scale(1.05);
-}
+
 
 .ep-event-card__tag--gold {
   background: var(--gold);
@@ -915,9 +921,7 @@
   transition: color 0.22s;
 }
 
-.ep-event-card:hover .ep-event-card__title {
-  color: var(--navy);
-}
+
 
 .ep-event-card__location {
   display: flex;

@@ -92,7 +92,6 @@ const Icon = {
    EMAILJS CREDENTIALS
 ───────────────────────────────────────── */
 const EJ_SERVICE_ID          = "service_xnyzegr";
-const EJ_NEWSLETTER_TEMPLATE = "YOUR_NEWSLETTER_TEMPLATE_ID";
 const EJ_PUBLIC_KEY          = "HECJM-eRsITMpWKj5";
 
 const NAV_LINKS = ["Home", "About", "Events", "General Assembly", "Member Schools", "Contact"];
@@ -144,8 +143,8 @@ const COMMITTEES = [
   { name: "Basic Education",                chair: "Ms. Evangeline de Peralta",   school: "De La Salle Brothers, Inc. / De La Salle Santiago Zobel School" },
   { name: "Christian Formation",            chair: "Dr. Erickson S. Javier",      school: "Pasig Catholic College", image: pingImg },
   { name: "Guidance and Counseling",        chair: "Dr. Myreen P. Cleofe",        school: "University of Santo Tomas", image: myreenImg },
-  { name: "Library",                        chair: "Rowena Cayanan",              school: "St. Paul University Manila" },
-  { name: "Registrar",                      chair: "Vida Marie A. Pacquing",      school: "Assumption Antipolo, Inc." },
+  { name: "Library",                        chair: "Ms. Rowena Cayanan",              school: "St. Paul University Manila" },
+  { name: "Registrar",                      chair: "Ms. Vida Marie A. Pacquing",      school: "Assumption Antipolo, Inc." },
   { name: "Student Affairs",                chair: "Ms. Elmgay Valeriano",        school: "De La Salle University", image: elmgayImg },
   { name: "Student Leadership",             chair: "Mr. Bryan M. Gallos",         school: "Holy Child Catholic School", image: bryanImg },
   { name: "Tertiary Education",             chair: "Dr. Virginia R. Fornias",     school: "St. Scholastica's College, Manila", image: virginiaImg },
@@ -179,25 +178,7 @@ const PILLARS = [
    COMPONENT
 ───────────────────────────────────────── */
 export default function AboutPage({ onBack, onNavigate }) {
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone]   = useState(false);
-  const [nlLoading, setNlLoading] = useState(false);
-  const [nlError, setNlError]     = useState("");
 
-  const handleNewsletter = (e) => {
-    e.preventDefault();
-    setNlLoading(true);
-    setNlError("");
-    emailjs.send(
-      EJ_SERVICE_ID,
-      EJ_NEWSLETTER_TEMPLATE,
-      { subscriber_email: newsletterEmail },
-      EJ_PUBLIC_KEY
-    )
-      .then(() => { setNewsletterDone(true); setNewsletterEmail(""); })
-      .catch(() => { setNlError("Couldn't subscribe. Please try again."); })
-      .finally(() => setNlLoading(false));
-  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -221,12 +202,21 @@ export default function AboutPage({ onBack, onNavigate }) {
           { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.5)", delay: 0.1 }
         );
 
-        // Pillar cards
-        gsap.fromTo(".pillar-card",
-          { y: 45, opacity: 0, scale: 0.95 },
+        // Mission commitment stream items
+        gsap.fromTo(".about-vm-stream-item",
+          { x: 30, opacity: 0 },
           {
-            y: 0, opacity: 1, scale: 1, duration: 0.7, stagger: 0.1, ease: "power3.out",
-            scrollTrigger: { trigger: ".pillars-grid", start: "top 82%" },
+            x: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: "power2.out",
+            scrollTrigger: { trigger: ".about-vm-commitments-stream", start: "top 86%" },
+          }
+        );
+
+        // Capacity cards (matches council/committee card animation)
+        gsap.fromTo(".about-capacity-card",
+          { y: 40, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: "power2.out",
+            scrollTrigger: { trigger: ".about-capacity-grid", start: "top 84%" },
           }
         );
 
@@ -272,7 +262,7 @@ export default function AboutPage({ onBack, onNavigate }) {
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.utils.toArray(".pillar-card,.council-card,.committee-card,.reveal").forEach((el) => {
+        gsap.utils.toArray(".about-vm-stream-item,.about-capacity-card,.council-card,.committee-card,.reveal").forEach((el) => {
           gsap.set(el, { opacity: 1, y: 0, x: 0, scale: 1 });
         });
       });
@@ -315,30 +305,164 @@ export default function AboutPage({ onBack, onNavigate }) {
         </div>
       </header>
 
-      {/* ── MISSION / PILLARS ──────────────────── */}
-      <section className="about-section about-section--light">
+      {/* ── VISION & MISSION (EDITORIAL MASTERPIECE) ── */}
+      <section className="about-section about-section--light about-vm-section">
         <div className="section-inner">
           <div className="about-intro reveal">
-            <span className="section-label">Our Foundation</span>
-            <h2 className="section-title">Championing Catholic Education Across Metro Manila</h2>
+            <span className="section-label">Identity &amp; Purpose</span>
+            <h2 className="section-title">Our Vision &amp; <em>Mission</em></h2>
             <p className="section-body">
-              CEAP NCR is the regional body of the Catholic Educational Association of the Philippines, 
-              serving the National Capital Region. Since 1941, it has united Catholic schools in a shared 
-              mission of faith, excellence, and service — forming leaders and communities through the values 
-              of the Gospel.
+              The moral foundation and strategic roadmap steering Catholic educational excellence across the National Capital Region.
             </p>
           </div>
 
-          <div className="pillars-grid">
-            {PILLARS.map(({ icon: IconComp, title, desc }) => (
-              <div key={title} className="pillar-card">
-                <div className="pillar-card__icon">
-                  <IconComp />
-                </div>
-                <h3 className="pillar-card__title">{title}</h3>
-                <p className="pillar-card__desc">{desc}</p>
+          <div className="about-vm-spread">
+            {/* 1. VISION: Monumental Illuminated Proclamation */}
+            <div className="about-vm-vision-panel reveal reveal-delay-1">
+              <div className="about-vm-watermark-cross" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                  <circle cx="50" cy="50" r="45" strokeWidth="0.8" strokeDasharray="2 3" />
+                  <path d="M50 10v80M15 42h70" strokeWidth="1.2" />
+                  <circle cx="50" cy="42" r="6" strokeWidth="0.8" />
+                </svg>
               </div>
-            ))}
+
+              <div className="about-vm-pill-tag">
+                <span className="about-vm-pill-dot" />
+                <span>The Vision</span>
+              </div>
+
+              <div className="about-vm-vision-body">
+                <span className="about-vm-quote-icon" aria-hidden="true">“</span>
+                <blockquote className="about-vm-vision-statement">
+                  CEAP-NCR envisions a <strong>communion of Catholic educational institutions</strong> journeying together in faith, committed to the <strong>transformation of society</strong> rooted in Gospel values, promoting <strong>unity, cooperation, and the common good</strong>.
+                </blockquote>
+              </div>
+            </div>
+
+            {/* 2. MISSION: Flowing Commitment Pathway */}
+            <div className="about-vm-mission-panel reveal reveal-delay-2">
+              <div className="about-vm-mission-intro">
+                <div className="about-vm-pill-tag about-vm-pill-tag--gold">
+                  <span className="about-vm-pill-dot about-vm-pill-dot--gold" />
+                  <span>The Mission</span>
+                </div>
+                <h3 className="about-vm-mission-callout">
+                  In pursuit of its vision, <em>CEAP-NCR commits itself to:</em>
+                </h3>
+              </div>
+
+              <div className="about-vm-commitments-stream">
+                {/* Commitment 01 */}
+                <div className="about-vm-stream-item">
+                  <div className="about-vm-stream-marker">
+                    <span className="about-vm-stream-number">01</span>
+                    <div className="about-vm-stream-line" />
+                  </div>
+                  <div className="about-vm-stream-body">
+                    <h4 className="about-vm-stream-heading">Societal Transformation</h4>
+                    <p className="about-vm-stream-text">
+                      Set clear directions for its member schools to actively participate in societal transformation.
+                    </p>
+                  </div>
+                  <div className="about-vm-stream-icon" aria-hidden="true">
+                    <Icon.Award />
+                  </div>
+                </div>
+
+                {/* Commitment 02 */}
+                <div className="about-vm-stream-item">
+                  <div className="about-vm-stream-marker">
+                    <span className="about-vm-stream-number">02</span>
+                    <div className="about-vm-stream-line" />
+                  </div>
+                  <div className="about-vm-stream-body">
+                    <h4 className="about-vm-stream-heading">Integral Evangelization</h4>
+                    <p className="about-vm-stream-text">
+                      Promote integral evangelization, nurturing faith and moral values in educational communities.
+                    </p>
+                  </div>
+                  <div className="about-vm-stream-icon" aria-hidden="true">
+                    <Icon.BookOpen />
+                  </div>
+                </div>
+
+                {/* Commitment 03 */}
+                <div className="about-vm-stream-item">
+                  <div className="about-vm-stream-marker">
+                    <span className="about-vm-stream-number">03</span>
+                  </div>
+                  <div className="about-vm-stream-body">
+                    <h4 className="about-vm-stream-heading">Responsive Programs &amp; Services</h4>
+                    <p className="about-vm-stream-text">
+                      Initiate and provide relevant and responsive programs and services that address contemporary educational and social needs.
+                    </p>
+                  </div>
+                  <div className="about-vm-stream-icon" aria-hidden="true">
+                    <Icon.Users />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ORGANIZATIONAL CAPACITY ──────────────── */}
+      <section className="about-section about-section--alt about-capacity-section">
+        <div className="section-inner">
+          <div className="about-capacity-header reveal">
+            <span className="section-label">Institutional Strength</span>
+            <h2 className="section-title">Organizational Capacity</h2>
+            <p className="about-capacity-lead">
+              CEAP NCR continues to demonstrate strong institutional capacity through its established governance structure, active committee system, and consistent delivery of high-impact programs. With 185 member schools, the organization fosters collaboration, innovation, and mission-driven education across the region.
+            </p>
+          </div>
+
+          <div className="about-capacity-subhead reveal reveal-delay-1">
+            <h3 className="about-capacity-subtitle">Key Indicators of Organizational Capacity</h3>
+          </div>
+
+          <div className="about-capacity-grid">
+            <div className="about-capacity-card">
+              <div className="about-capacity-icon">
+                <Icon.Users />
+              </div>
+              <h4 className="about-capacity-title">Collaborative Network</h4>
+              <p className="about-capacity-desc">
+                CEAP NCR brings together schools from various dioceses, enabling resource-sharing and unified advocacy efforts.
+              </p>
+            </div>
+
+            <div className="about-capacity-card">
+              <div className="about-capacity-icon">
+                <Icon.BookOpen />
+              </div>
+              <h4 className="about-capacity-title">Committee-Led Initiatives</h4>
+              <p className="about-capacity-desc">
+                The region is supported by functional committees (e.g., Guidance and Counseling, Student Affairs, Administrative Services) that implement targeted programs.
+              </p>
+            </div>
+
+            <div className="about-capacity-card">
+              <div className="about-capacity-icon">
+                <Icon.Award />
+              </div>
+              <h4 className="about-capacity-title">Logistical Competence</h4>
+              <p className="about-capacity-desc">
+                Programs are hosted in reputable venues such as UST, Miriam College, La Salle Greenhills, Lourdes School of Mandaluyong, St. Paul University QC, and San Felipe Neri Parochial School, indicating strong institutional partnerships and event planning ability.
+              </p>
+            </div>
+
+            <div className="about-capacity-card">
+              <div className="about-capacity-icon">
+                <Icon.Star />
+              </div>
+              <h4 className="about-capacity-title">Holistic Approach</h4>
+              <p className="about-capacity-desc">
+                CEAP NCR addresses both administrative and pedagogical concerns—from retirement preparation to values integration in the curriculum.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -409,7 +533,7 @@ export default function AboutPage({ onBack, onNavigate }) {
       <footer>
         <div className="footer-inner">
 
-          <div className="footer-top" style={{ gridTemplateColumns: "1.6fr 0.75fr 1fr 1.5fr" }}>
+          <div className="footer-top" style={{ gridTemplateColumns: "2fr 1fr 1.4fr" }}>
 
             {/* Brand */}
             <div className="footer-brand">
@@ -427,7 +551,7 @@ export default function AboutPage({ onBack, onNavigate }) {
               <div className="footer-socials">
                 {[
                   { Icon: Icon.Facebook, label: "Facebook", href: "https://www.facebook.com/ceapncrPH" },
-                  { Icon: Icon.Youtube,  label: "YouTube",  href: "https://www.youtube.com/@ceapncrph6072" },
+                  { Icon: Icon.Youtube, label: "YouTube", href: "https://www.youtube.com/@ceapncrph6072" },
                 ].map(({ Icon: I, label, href }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label={label}>
                     <I />
@@ -442,7 +566,13 @@ export default function AboutPage({ onBack, onNavigate }) {
               <ul>
                 {NAV_LINKS.map((l) => (
                   <li key={l}>
-                    <a href={`#${l.toLowerCase().replace(/ /g, "-")}`}>{l}</a>
+                    <button
+                      className="footer-bottom-link"
+                      style={{ fontSize: "0.85rem", color: "rgba(255, 255, 255, 0.5)", padding: 0, background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
+                      onClick={() => onNavigate?.(l)}
+                    >
+                      {l}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -465,35 +595,6 @@ export default function AboutPage({ onBack, onNavigate }) {
                   <span>info@ceapncr.org.ph</span>
                 </li>
               </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div className="footer-col">
-              <h5>Stay Updated</h5>
-              <p className="footer-nl-desc">Get the latest events, programs, and announcements delivered to your inbox.</p>
-              {newsletterDone ? (
-                <p className="footer-nl-thanks">Thank you for subscribing!</p>
-              ) : (
-                <>
-                  <form className="footer-nl-form" onSubmit={handleNewsletter}>
-                    <input
-                      type="email"
-                      placeholder="Your email address"
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      required
-                      disabled={nlLoading}
-                      aria-label="Email for newsletter"
-                    />
-                    <button type="submit" disabled={nlLoading} style={{ opacity: nlLoading ? 0.7 : 1 }}>
-                      {nlLoading ? "…" : <><Icon.Send /> Subscribe</>}
-                    </button>
-                  </form>
-                  {nlError && (
-                    <p style={{ color: "#f4a0a0", fontSize: "0.78rem", marginTop: "0.5rem" }}>{nlError}</p>
-                  )}
-                </>
-              )}
             </div>
 
           </div>
