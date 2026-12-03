@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import logo from "./images/logo.png";
 
 const NAV_LINKS = ["Home", "About", "Events", "General Assembly", "Member Schools", "Virtue Series"];
+const RESEARCH_PUBLICATIONS_URL = "http://localhost:5173";
 
 export default function Navbar({ activeLink = "Home", onNavigate, scrolled = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -101,6 +102,16 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
               );
             })}
             <li>
+              <a
+                href={RESEARCH_PUBLICATIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="navbar__link"
+              >
+                Research &amp; Publications
+              </a>
+            </li>
+            <li>
               <button className="navbar__cta" onClick={() => handleLinkClick("Contact")}>
                 Contact Us
               </button>
@@ -145,6 +156,15 @@ export default function Navbar({ activeLink = "Home", onNavigate, scrolled = fal
             </button>
           );
         })}
+        <a
+          href={RESEARCH_PUBLICATIONS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="navbar__mobile-link"
+          onClick={() => setMenuOpen(false)}
+        >
+          Research &amp; Publications
+        </a>
         <button className="navbar__mobile-cta" onClick={() => handleLinkClick("Contact")}>
           Join CEAP NCR →
         </button>
